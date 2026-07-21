@@ -1,0 +1,35 @@
+# CIFAR-10 Experiment Configuration
+# ====================================
+
+defaults:
+  - base_experiment
+
+dataset:
+  name: "CIFAR-10"
+  root: "./data"
+  split: "test"
+  max_samples: 2000     # Use null for full test set (10,000 images)
+  download: true
+  class_names:
+    - airplane
+    - automobile
+    - bird
+    - cat
+    - deer
+    - dog
+    - frog
+    - horse
+    - ship
+    - truck
+
+model:
+  arch: "resnet18"
+  num_classes: 10
+  pretrained: true
+  checkpoint_path: null
+
+preprocessing:
+  image_size: 32            # CIFAR-10 native resolution
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2023, 0.1994, 0.2010]
+  resize_to: 224            # Resize for model (if pretrained on ImageNet)

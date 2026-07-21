@@ -1,0 +1,36 @@
+# Base Experiment Configuration
+# ==============================
+# Common settings shared across all experiments
+
+experiment:
+  seed: 42
+  device: "cpu"           # "cpu" or "cuda"
+  verbose: true
+  output_dir: "results"
+
+model:
+  arch: "resnet18"        # "resnet18", "efficientnet_b0", "vgg16"
+  num_classes: 10
+  pretrained: true
+  checkpoint_path: null   # Path to fine-tuned checkpoint (optional)
+
+metamorphic_relations:
+  use_all: true
+  selected: []            # If use_all=false, list specific MR names here
+  # Available: MR1_Rotation, MR2_HorizontalFlip, MR3_Zoom,
+  #            MR4_Brightness, MR5_GaussianNoise, MR6_GaussianBlur,
+  #            MR7_Sharpening, MR8_Saturation
+
+scoring:
+  class_adaptive: true
+  aggregation: "max"      # "max", "mean", or "sum"
+
+evaluation:
+  methods:
+    - "UI-SumRank"
+    - "DeepGini"
+    - "QuoTe"
+    - "Random"
+  statistical_test: "wilcoxon"
+  significance_level: 0.05
+  generate_plots: true

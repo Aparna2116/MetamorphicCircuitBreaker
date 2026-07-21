@@ -1,0 +1,32 @@
+# ISIC2019 Experiment Configuration
+# =====================================
+
+defaults:
+  - base_experiment
+
+dataset:
+  name: "ISIC2019"
+  images_dir: "./data/isic2019/images"
+  labels_csv: "./data/isic2019/ISIC_2019_Training_GroundTruth.csv"
+  max_samples: 1000
+  class_names:
+    - MEL    # 0: Melanoma
+    - NV     # 1: Melanocytic nevus
+    - BCC    # 2: Basal cell carcinoma
+    - AK     # 3: Actinic keratosis
+    - BKL    # 4: Benign keratosis
+    - DF     # 5: Dermatofibroma
+    - VASC   # 6: Vascular lesion
+    - SCC    # 7: Squamous cell carcinoma
+
+model:
+  arch: "resnet18"
+  num_classes: 8
+  pretrained: true
+  checkpoint_path: null
+
+preprocessing:
+  image_size: 450
+  resize_to: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
