@@ -161,7 +161,7 @@ pytest tests/ -v
 ### 4. Run CIFAR-10 Experiment (Base Paper)
 
 ```bash
-python scripts/run_cifar10_experiment.py
+python -m base_paper.experiments.cifar10_experiment
 ```
 
 This will:
