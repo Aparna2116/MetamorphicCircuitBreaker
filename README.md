@@ -9,7 +9,7 @@
 
 ---
 
-## 📖 About
+## About
 
 This repository contains two layered research contributions for improving the reliability of vision-based deep neural networks:
 
@@ -36,7 +36,7 @@ Adapts the Software Engineering **Circuit Breaker** design pattern to ML:
 
 ---
 
-## 🏗️ Repository Structure
+## Repository Structure
 
 ```
 MetamorphicTestingCircuitBreaker/
@@ -126,7 +126,7 @@ MetamorphicTestingCircuitBreaker/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone the Repository
 
@@ -177,7 +177,7 @@ python scripts/run_circuit_breaker_demo.py
 
 ---
 
-## 🔬 Base Paper: UI-SumRank
+## Base Paper: UI-SumRank
 
 ### Metamorphic Relations
 
@@ -237,7 +237,7 @@ for tc in ranked[:10]:
 
 ---
 
-## 🔌 Circuit Breaker Extension
+## Circuit Breaker Extension
 
 ### Quick Integration
 
@@ -309,7 +309,7 @@ print(stats)
 
 ---
 
-## 📊 Evaluation
+## Evaluation
 
 ### Running Full Comparison
 
@@ -341,7 +341,7 @@ viz.plot_apfd_comparison(
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 ```bash
 # All tests
@@ -380,7 +380,7 @@ git commit -m "docs(readme): update quick start instructions"
 
 ---
 
-## 📚 References
+## References
 
 1. **Base Paper**: "Class-adaptive oracle-free metamorphic test case prioritization framework for vision-based deep neural networks", *Scientific Reports*, April 2026.
 
@@ -394,12 +394,12 @@ git commit -m "docs(readme): update quick start instructions"
 
 ---
 
-## 📝 License
+## License
 
 [MIT License](LICENSE) — Copyright © 2026 Aparna2116 and contributors.
 
 ---
 
-## 📬 Contact
+## Contact
 
 For questions about this project, open an [Issue](https://github.com/Aparna2116/MetmorphicTestingCircuitBreaker/issues) on GitHub.
