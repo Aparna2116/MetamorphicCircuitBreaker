@@ -133,7 +133,7 @@ class MR3_Zoom(MetamorphicRelation):
 
     def __init__(self, zoom_factor: float = 0.8) -> None:
         if not 0.1 <= zoom_factor < 1.0:
-            raise ValueError("zoom_factor must be in range (0.1, 1.0)")
+            raise ValueError("zoom_factor must be in range [0.1, 1.0)")
         super().__init__(
             name="MR3_Zoom",
             description=f"Center crop and resize (zoom factor={zoom_factor})",

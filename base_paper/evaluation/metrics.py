@@ -136,10 +136,11 @@ def compute_rauc(
             found += 1
         cumulative_faults.append(found / m)  # Fraction of faults detected
 
-    # Compute AUC using trapezoidal rule
+    # Compute AUC using trapezoidal rule (np.trapz removed in NumPy 2.0)
     x = np.linspace(0, 1, n + 1)
     y = np.array([0.0] + cumulative_faults)
-    auc = float(np.trapz(y, x))
+    _trapz = getattr(np, "trapezoid", None) or getattr(np, "trapz", None)
+    auc = float(_trapz(y, x))
 
     if normalize:
         # Normalize so that perfect = 1.0, random ≈ 0.5
