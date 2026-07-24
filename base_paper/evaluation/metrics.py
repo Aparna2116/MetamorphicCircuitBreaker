@@ -65,27 +65,32 @@ def compute_apfd(
     Formula:
         APFD = 1 - (sum(T_f) / (n * m)) + 1/(2n)
         where T_f = position of f-th fault in priority ordering
-              n   = total test cases
-              m   = total faults
+              n   = total test cases in the suite (len(fault_labels))
+              m   = total faults in the suite
 
     Args:
         priority_order: List of original test case indices in priority order.
             Index 0 = highest priority (tested first).
+            May be a prefix (Top-N budget slice) shorter than fault_labels.
         fault_labels: Boolean array where True = faulty test case.
+            Must be the full-suite array so that indices in priority_order
+            can be used to look up individual fault status.
 
     Returns:
         APFD score in [0, 1]. Returns 0.5 if no faults exist.
 
     Raises:
-        ValueError: If priority_order and fault_labels have different lengths.
+        ValueError: If priority_order contains an index >= len(fault_labels).
     """
-    if len(priority_order) != len(fault_labels):
+    n_suite = len(fault_labels)  # total suite size (denominator)
+    if len(priority_order) > n_suite:
         raise ValueError(
-            f"priority_order length ({len(priority_order)}) must match "
-            f"fault_labels length ({len(fault_labels)})"
+            f"priority_order length ({len(priority_order)}) exceeds "
+            f"fault_labels length ({n_suite}). priority_order must be a "
+            f"prefix of indices into fault_labels."
         )
 
-    n = len(priority_order)
+    n = n_suite  # use full suite size in APFD formula
     fault_labels_arr = np.asarray(fault_labels, dtype=bool)
     m = int(fault_labels_arr.sum())
 
@@ -95,8 +100,18 @@ def compute_apfd(
     # Find positions (1-indexed) of fault detections in the priority order
     fault_positions = []
     for rank_idx, original_idx in enumerate(priority_order):
+        if original_idx >= n_suite:
+            raise ValueError(
+                f"priority_order contains index {original_idx} which is out "
+                f"of bounds for fault_labels of length {n_suite}."
+            )
         if fault_labels_arr[original_idx]:
             fault_positions.append(rank_idx + 1)  # 1-indexed
+
+    # Faults not encountered within the budget are placed at n+1 (worst case)
+    n_covered = len(fault_positions)
+    n_missed = m - n_covered
+    fault_positions.extend([n + 1] * n_missed)
 
     apfd = 1.0 - (sum(fault_positions) / (n * m)) + 1.0 / (2 * n)
     return float(np.clip(apfd, 0.0, 1.0))

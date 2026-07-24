@@ -78,6 +78,54 @@ def load_vgg16(
     return model.to(device)
 
 
+
+def load_resnet50(
+    num_classes: int = 10,
+    pretrained: bool = True,
+    checkpoint_path: Optional[str] = None,
+    device: str = "cpu",
+) -> nn.Module:
+    """Load a ResNet-50 model.
+
+    Used in the paper's CIFAR-10 and ISIC2019 experiments (Table 1 & 2).
+    """
+    weights = "DEFAULT" if pretrained and checkpoint_path is None else None
+    model = tv_models.resnet50(weights=weights)
+    in_features = model.fc.in_features
+    model.fc = nn.Linear(in_features, num_classes)
+
+    if checkpoint_path:
+        _load_checkpoint(model, checkpoint_path)
+
+    model.eval()
+    return model.to(device)
+
+
+def load_convnext_base(
+    num_classes: int = 10,
+    pretrained: bool = True,
+    checkpoint_path: Optional[str] = None,
+    device: str = "cpu",
+) -> nn.Module:
+    """Load a ConvNeXt-Base model.
+
+    Primary architecture for ISIC2019 medical imaging experiments in the
+    paper (Fig. 2c, Table 2). ConvNeXt-Base uses a modern transformer-style
+    convolutional architecture.
+    """
+    weights = "DEFAULT" if pretrained and checkpoint_path is None else None
+    model = tv_models.convnext_base(weights=weights)
+    # Replace the classifier head
+    in_features = model.classifier[-1].in_features
+    model.classifier[-1] = nn.Linear(in_features, num_classes)
+
+    if checkpoint_path:
+        _load_checkpoint(model, checkpoint_path)
+
+    model.eval()
+    return model.to(device)
+
+
 def _load_checkpoint(model: nn.Module, path: str) -> None:
     """Load weights from a checkpoint file."""
     state = torch.load(path, map_location="cpu")
@@ -90,6 +138,8 @@ def _load_checkpoint(model: nn.Module, path: str) -> None:
 
 LOADER_MAP = {
     "resnet18": load_resnet18,
+    "resnet50": load_resnet50,
+    "convnext_base": load_convnext_base,
     "efficientnet_b0": load_efficientnet_b0,
     "vgg16": load_vgg16,
 }

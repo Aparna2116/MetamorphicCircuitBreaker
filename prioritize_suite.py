@@ -28,6 +28,8 @@ from typing import List, Optional
 
 import numpy as np
 
+from core.prioritization import CUIMTPPrioritizer
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -322,3 +324,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+

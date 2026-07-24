@@ -19,7 +19,9 @@ from core.interpretability import (
     compute_interpretability_drift,
     cosine_dissimilarity,
 )
-from core.prioritization import CUIMTPPrioritizer
+from core.prioritization import CUIMTPPrioritizer, ScoredTestCase
+from core.mr_pool import ClassConditionedMRPool, MRPoolEntry
+from core.bayesian_optimizer import BayesianOptimizer, OptimizationParams, ParetoSolution
 
 __all__ = [
     # Transformations
@@ -38,4 +40,12 @@ __all__ = [
     "cosine_dissimilarity",
     # Prioritization
     "CUIMTPPrioritizer",
+    "ScoredTestCase",
+    # MR Pool (class-conditioned)
+    "ClassConditionedMRPool",
+    "MRPoolEntry",
+    # Bayesian Optimizer
+    "BayesianOptimizer",
+    "OptimizationParams",
+    "ParetoSolution",
 ]
