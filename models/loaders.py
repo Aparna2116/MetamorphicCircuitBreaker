@@ -1,11 +1,13 @@
 """
 Model Loaders
 ==============
-Convenience functions to load pre-trained models for experiments.
+Strict base paper implementation for loading target neural networks:
+- ResNet-18
+- ResNet-50
+- ConvNeXt-Base
 """
 
-from typing import Optional, Union
-
+from typing import Optional
 import torch
 import torch.nn as nn
 import torchvision.models as tv_models
@@ -17,17 +19,7 @@ def load_resnet18(
     checkpoint_path: Optional[str] = None,
     device: str = "cpu",
 ) -> nn.Module:
-    """Load a ResNet-18 model.
-
-    Args:
-        num_classes: Number of output classes.
-        pretrained: Load ImageNet pretrained weights.
-        checkpoint_path: Optional path to a fine-tuned checkpoint.
-        device: Target device.
-
-    Returns:
-        ResNet-18 model in eval mode.
-    """
+    """Load a ResNet-18 model."""
     weights = "DEFAULT" if pretrained and checkpoint_path is None else None
     model = tv_models.resnet18(weights=weights)
     in_features = model.fc.in_features
@@ -40,17 +32,17 @@ def load_resnet18(
     return model.to(device)
 
 
-def load_efficientnet_b0(
+def load_resnet50(
     num_classes: int = 10,
     pretrained: bool = True,
     checkpoint_path: Optional[str] = None,
     device: str = "cpu",
 ) -> nn.Module:
-    """Load an EfficientNet-B0 model."""
+    """Load a ResNet-50 model."""
     weights = "DEFAULT" if pretrained and checkpoint_path is None else None
-    model = tv_models.efficientnet_b0(weights=weights)
-    in_features = model.classifier[-1].in_features
-    model.classifier[-1] = nn.Linear(in_features, num_classes)
+    model = tv_models.resnet50(weights=weights)
+    in_features = model.fc.in_features
+    model.fc = nn.Linear(in_features, num_classes)
 
     if checkpoint_path:
         _load_checkpoint(model, checkpoint_path)
@@ -59,17 +51,17 @@ def load_efficientnet_b0(
     return model.to(device)
 
 
-def load_vgg16(
+def load_convnext_base(
     num_classes: int = 10,
     pretrained: bool = True,
     checkpoint_path: Optional[str] = None,
     device: str = "cpu",
 ) -> nn.Module:
-    """Load a VGG-16 model."""
+    """Load a ConvNeXt-Base model."""
     weights = "DEFAULT" if pretrained and checkpoint_path is None else None
-    model = tv_models.vgg16(weights=weights)
-    in_features = model.classifier[-1].in_features
-    model.classifier[-1] = nn.Linear(in_features, num_classes)
+    model = tv_models.convnext_base(weights=weights)
+    in_features = model.classifier[2].in_features
+    model.classifier[2] = nn.Linear(in_features, num_classes)
 
     if checkpoint_path:
         _load_checkpoint(model, checkpoint_path)
@@ -90,8 +82,8 @@ def _load_checkpoint(model: nn.Module, path: str) -> None:
 
 LOADER_MAP = {
     "resnet18": load_resnet18,
-    "efficientnet_b0": load_efficientnet_b0,
-    "vgg16": load_vgg16,
+    "resnet50": load_resnet50,
+    "convnext_base": load_convnext_base,
 }
 
 
@@ -102,21 +94,7 @@ def load_model(
     checkpoint_path: Optional[str] = None,
     device: str = "cpu",
 ) -> nn.Module:
-    """Generic model loader by architecture name.
-
-    Args:
-        arch: Architecture name ('resnet18', 'efficientnet_b0', 'vgg16').
-        num_classes: Number of output classes.
-        pretrained: Load ImageNet pretrained weights.
-        checkpoint_path: Optional checkpoint path.
-        device: Target device.
-
-    Returns:
-        Loaded model in eval mode.
-
-    Raises:
-        ValueError: If arch is not in LOADER_MAP.
-    """
+    """Generic model loader matching the base paper architectures."""
     if arch not in LOADER_MAP:
         raise ValueError(
             f"Unknown architecture '{arch}'. Available: {list(LOADER_MAP.keys())}"
