@@ -1,3 +1,7 @@
-"""Models module."""
-from models.loaders import load_model, load_resnet18, load_efficientnet_b0, load_vgg16
-__all__ = ["load_model", "load_resnet18", "load_efficientnet_b0", "load_vgg16"]
+"""
+Models module initialization.
+"""
+
+from models.loaders import load_model, load_resnet18, load_resnet50, load_convnext_base
+
+__all__ = ["load_model", "load_resnet18", "load_resnet50", "load_convnext_base"]
