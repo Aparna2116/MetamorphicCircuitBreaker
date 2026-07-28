@@ -1,6 +1,6 @@
 """
 Fashion-MNIST Experiment Runner for CUI-MTP Base Paper Evaluation.
-Loads configs/fashion_mnist.yaml and evaluates ResNet-18, ResNet-50, and ConvNeXt-Base.
+Evaluates ResNet-18, ResNet-50, and ConvNeXt-Base.
 """
 
 import os
@@ -9,85 +9,78 @@ import yaml
 import torch
 import torchvision
 import torchvision.transforms as transforms
-from torch.utils.data import DataLoader
 
-# Add root directory to python path for internal imports
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
 from models.loaders import load_model
-from base_paper.prioritization.ui_sumrank import UISumRankPrioritizer  # Or CUI-MTP prioritizer
-from base_paper.evaluation.metrics import compute_apfd
+from base_paper.prioritization.ui_sumrank_prioritizer import UISumRankPrioritizer
+from base_paper.evaluation.metrics import evaluate_method
 
 
-def load_config(config_path: str = "configs/fashion_mnist.yaml") -> dict:
-    """Load configuration parameters from YAML file."""
-    if not os.path.exists(config_path):
-        raise FileNotFoundError(f"Configuration file not found at: {config_path}")
+def get_target_layer(model: torch.nn.Module, arch: str):
+    if "resnet" in arch:
+        return model.layer4[-1]
+    elif "convnext" in arch:
+        return model.features[-1]
+    raise ValueError(f"Unsupported architecture: {arch}")
+
+
+def run_experiment():
+    config_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../configs/fashion_mnist.yaml"))
     with open(config_path, "r") as f:
-        return yaml.safe_load(f)
+        config = yaml.safe_load(f)
 
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"Loaded Configuration: {config['dataset']['name']}")
+    print(f"Running on device: {device}\n" + "=" * 50)
 
-def get_fashion_mnist_dataloader(config: dict):
-    """
-    Prepare Fashion-MNIST dataset.
-    Converts 1-channel grayscale images to 3-channels to match PyTorch model expectations.
-    """
-    data_cfg = config["dataset"]
-    
+    # 1. Dataset Preprocessing (Convert Grayscale 1x28x28 -> 3x224x224 for PyTorch models)
     transform = transforms.Compose([
-        transforms.Resize(data_cfg["image_size"]),
-        transforms.Grayscale(num_output_channels=3),  # Convert 1x28x28 -> 3x28x28 for vision models
+        transforms.Resize((224, 224)),
+        transforms.Grayscale(num_output_channels=3),
         transforms.ToTensor(),
         transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
     ])
 
     dataset = torchvision.datasets.FashionMNIST(
-        root=data_cfg["data_dir"],
-        train=False,
-        download=True,
-        transform=transform
+        root=config["dataset"]["data_dir"], train=False, download=True
     )
+    images = [img for img, _ in dataset]
+    labels = [label for _, label in dataset]
 
-    dataloader = DataLoader(
-        dataset,
-        batch_size=config["evaluation"]["batch_size"],
-        shuffle=False
-    )
-    return dataloader
-
-
-def run_experiment():
-    # 1. Load the exact fashion_mnist.yaml configuration
-    config_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../configs/fashion_mnist.yaml"))
-    config = load_config(config_path)
-    
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Loaded Configuration: {config['dataset']['name']}")
-    print(f"Running on device: {device}\n" + "="*50)
-
-    # 2. Get Data
-    dataloader = get_fashion_mnist_dataloader(config)
-
-    # 3. Iterate over the 3 paper model architectures
+    # 2. Iterate over all 3 models from the paper
     for arch in config["models"]["architectures"]:
-        print(f"\nEvaluating Model Architecture: {arch}")
-        
-        # Load model via updated loaders
-        model = load_model(
-            arch=arch,
-            num_classes=config["dataset"]["num_classes"],
-            pretrained=True,
-            device=device
-        )
+        print(f"\n--- Evaluating Model Architecture: {arch} ---")
+        model = load_model(arch=arch, num_classes=10, pretrained=True, device=device)
         model.eval()
 
-        # Run test case prioritization pipeline
-        print(f"Successfully loaded {arch}. Executing test prioritization...")
-        
-        # [Placeholder for running Metamorphic Transformations, Scoring, and Prioritization]
-        # apfd_score = run_prioritization_pipeline(model, dataloader, config)
-        
-        print(f"Finished evaluation for {arch}.")
+        # Compute predictions to label misclassifications (faults)
+        predicted_classes = []
+        with torch.no_grad():
+            for img in images:
+                tensor = transform(img).unsqueeze(0).to(device)
+                out = model(tensor)
+                predicted_classes.append(int(out.argmax(dim=1).item()))
+
+        fault_labels = [labels[i] != predicted_classes[i] for i in range(len(labels))]
+        print(f"Detected Faults for {arch}: {sum(fault_labels)}/{len(labels)}")
+
+        # 3. Instantiate Prioritizer & Execute Ranking
+        target_layer = get_target_layer(model, arch)
+        prioritizer = UISumRankPrioritizer(
+            model=model,
+            target_layer=target_layer,
+            device=device,
+            class_adaptive=True
+        )
+
+        ranked = prioritizer.rank(images, transform, labels)
+        order = [tc.index for tc in ranked]
+
+        # 4. Compute Metrics
+        metrics = evaluate_method("UI-SumRank", order, fault_labels)
+        print(f"[{arch}] Prioritization Completed -> APFD: {metrics.apfd:.4f}")
+
 
 if __name__ == "__main__":
     run_experiment()
