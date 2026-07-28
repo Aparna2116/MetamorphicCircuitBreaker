@@ -1,0 +1,34 @@
+# ==============================================================================
+# Configuration for Fashion-MNIST Base Paper Experiments
+# Dataset: Fashion-MNIST (10 classes, 1x28x28 grayscale images)
+# ==============================================================================
+
+dataset:
+  name: "fashion_mnist"
+  data_dir: "./data/FashionMNIST"
+  num_classes: 10
+  input_channels: 1
+  image_size: [28, 28]
+
+models:
+  architectures:
+    - "resnet18"
+    - "resnet50"
+    - "convnext_base"
+
+evaluation:
+  batch_size: 64
+  top_n_budgets: [0.05, 0.10, 0.20, 0.30, 0.50] # Top-N percentage slices
+  metrics:
+    - "apfd"
+    - "fault_detection_rate"
+
+metamorphic_relations:
+  geometric:
+    rotation_angles: [-15, -10, 10, 15]
+    translation_shifts: [-0.1, 0.1]
+    scaling_factors: [0.9, 1.1]
+  photometric:
+    brightness_factors: [0.8, 1.2]
+    contrast_factors: [0.8, 1.2]
+    noise_std: 0.05
