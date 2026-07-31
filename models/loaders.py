@@ -127,12 +127,27 @@ def load_convnext_base(
 
 
 def _load_checkpoint(model: nn.Module, path: str) -> None:
-    """Load weights from a checkpoint file."""
+    """Load weights from a checkpoint file.
+
+    Automatically adapts ResNet architectures if the checkpoint was trained on
+    CIFAR-10 (which uses a 3x3 conv1 and Identity maxpool instead of 7x7).
+    """
     state = torch.load(path, map_location="cpu")
-    if "model_state_dict" in state:
-        state = state["model_state_dict"]
-    elif "state_dict" in state:
-        state = state["state_dict"]
+    if isinstance(state, dict):
+        if "model_state_dict" in state:
+            state = state["model_state_dict"]
+        elif "state_dict" in state:
+            state = state["state_dict"]
+
+    # Auto-adapt CIFAR-style ResNet conv1 / maxpool if weight shapes mismatch
+    if hasattr(model, "conv1") and "conv1.weight" in state:
+        ckpt_shape = state["conv1.weight"].shape
+        if ckpt_shape != model.conv1.weight.shape:
+            if ckpt_shape == torch.Size([64, 3, 3, 3]):
+                model.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
+                if hasattr(model, "maxpool"):
+                    model.maxpool = nn.Identity()
+
     model.load_state_dict(state, strict=False)
 
 

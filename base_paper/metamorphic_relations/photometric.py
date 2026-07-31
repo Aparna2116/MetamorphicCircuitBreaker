@@ -77,7 +77,10 @@ class MR5_GaussianNoise(MetamorphicRelation):
     Args:
         mean: Mean of Gaussian noise distribution (default: 0.0).
         std: Standard deviation of noise (default: 0.05, relative to [0,1]).
-        seed: Optional random seed for reproducibility.
+        seed: Fixed random seed for reproducibility. A fresh RNG is created
+            from this seed on every apply() call so the noise pattern is
+            identical regardless of how many times this MR has previously
+            been applied (stateless design — no cross-run RNG bleed).
     """
 
     def __init__(
@@ -94,10 +97,20 @@ class MR5_GaussianNoise(MetamorphicRelation):
         )
         self.mean = mean
         self.std = std
+        # Store seed only — do NOT keep a stateful RNG object here.
+        # A fresh RNG is created from this seed inside apply() so the
+        # noise pattern is deterministic and independent of call history.
+        self._seed = seed
+        # Keep self.rng as a public alias for backward-compatibility
+        # (read-only; advancing it externally has no effect on apply()).
         self.rng = np.random.default_rng(seed)
 
     def apply(self, image: Image.Image) -> Image.Image:
-        """Apply additive Gaussian noise.
+        """Apply additive Gaussian noise (stateless — deterministic per call).
+
+        A fresh RNG is seeded from ``self._seed`` on every invocation so the
+        same noise pattern is added regardless of how many times this method
+        has been called before (fixes cross-run RNG state bleed).
 
         Args:
             image: Input PIL image.
@@ -106,7 +119,9 @@ class MR5_GaussianNoise(MetamorphicRelation):
             Noisy PIL image (clipped to valid range).
         """
         img_array = np.array(image, dtype=np.float32) / 255.0
-        noise = self.rng.normal(self.mean, self.std, img_array.shape).astype(np.float32)
+        # Create a fresh, stateless RNG every call — identical noise every time.
+        rng = np.random.default_rng(self._seed)
+        noise = rng.normal(self.mean, self.std, img_array.shape).astype(np.float32)
         noisy = np.clip(img_array + noise, 0.0, 1.0)
         return Image.fromarray((noisy * 255).astype(np.uint8))
 

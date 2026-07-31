@@ -139,12 +139,13 @@ def run_comparison(args):
     print_multi_run_summary(rauc_summary, "RAUC")
 
     # ── Significance tests ────────────────────────────────────────────────
+    sig_results = None
     if args.n_runs >= 2:
         baseline_apfd = {k: v for k, v in all_apfd.items() if k != "CUI-MTP"}
         sig_results = compare_all_baselines(all_apfd["CUI-MTP"], baseline_apfd, "APFD")
         print_significance_table(sig_results)
 
-    # ── Save results ──────────────────────────────────────────────────────
+    # ── Save JSON results ──────────────────────────────────────────────────
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     output = {
@@ -157,10 +158,47 @@ def run_comparison(args):
         "all_apfd": all_apfd,
         "all_rauc": all_rauc,
     }
-    out_path = out_dir / f"comparison_{args.dataset}_{args.arch}.json"
-    with open(out_path, "w") as f:
+    json_path = out_dir / f"comparison_{args.dataset}_{args.arch}.json"
+    with open(json_path, "w") as f:
         json.dump(output, f, indent=2)
-    logger.info(f"\nResults saved to {out_path}")
+    logger.info(f"\nJSON results saved to {json_path}")
+
+    # ── Generate Matplotlib Graphs & PDF Report ─────────────────────────────
+    try:
+        from base_paper.evaluation.pdf_reporter import generate_plots, generate_pdf_report
+
+        png_plot_path = out_dir / f"comparison_{args.dataset}_{args.arch}_plots.png"
+        pdf_plot_path = out_dir / f"comparison_{args.dataset}_{args.arch}_plots.pdf"
+        pdf_report_path = out_dir / f"comparison_{args.dataset}_{args.arch}.pdf"
+
+        logger.info("\nGenerating Matplotlib plots and PDF report...")
+        generate_plots(
+            apfd_summary=apfd_summary,
+            rauc_summary=rauc_summary,
+            all_apfd=all_apfd,
+            sig_results=sig_results,
+            title_prefix=f"{args.dataset.upper()} / {args.arch}",
+            save_png_path=png_plot_path,
+            save_pdf_path=pdf_plot_path,
+            show_plots=not args.no_show,
+        )
+        logger.info(f"Matplotlib plots saved to {png_plot_path} and {pdf_plot_path}")
+
+        generate_pdf_report(
+            dataset_name=args.dataset,
+            arch_name=args.arch,
+            n_runs=args.n_runs,
+            n_test=len(test_images),
+            apfd_summary=apfd_summary,
+            rauc_summary=rauc_summary,
+            sig_results=sig_results,
+            plot_image_path=png_plot_path,
+            output_pdf_path=pdf_report_path,
+        )
+        logger.info(f"PDF report with all 3 tables saved to {pdf_report_path}")
+
+    except Exception as e:
+        logger.error(f"Failed to generate PDF/Matplotlib artifacts: {e}", exc_info=True)
 
 
 def main():
@@ -184,9 +222,11 @@ def main():
                         default="full")
     parser.add_argument("--output-dir", default="results/comparison")
     parser.add_argument("--no-gradcam", action="store_true")
+    parser.add_argument("--no-show", action="store_true", help="Do not display interactive matplotlib window")
     args = parser.parse_args()
     run_comparison(args)
 
 
 if __name__ == "__main__":
     main()
+

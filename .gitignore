@@ -75,3 +75,6 @@ htmlcov/
 
 # mypy
 .mypy_cache/
+.dmypy.json
+
+.share/

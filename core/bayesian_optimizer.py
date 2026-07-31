@@ -165,11 +165,41 @@ class BayesianOptimizer:
         self._pareto_solutions: List[ParetoSolution] = []
         self._rng = np.random.default_rng(seed=42)
 
+        # Fix 2: Pre-generate the full Sobol sequence once at construction so
+        # that _sobol_sample() draws from a single coherent low-discrepancy
+        # sequence rather than reconstructing a new sampler (with a different
+        # seed drawn from self._rng) on every call.  This eliminates the
+        # per-call RNG consumption that caused cross-run non-determinism.
+        self._sobol_samples = self._generate_sobol_samples(n_initial_random)
+        self._sobol_idx = 0  # index into the pre-generated array
+
         logger.info(
             f"BayesianOptimizer initialized: backend={self._backend}, "
             f"dims={self._total_dims}, objectives={n_budget_points}, "
             f"iterations={n_iterations}"
         )
+
+    def _generate_sobol_samples(self, n_samples: int) -> np.ndarray:
+        """Pre-generate ``n_samples`` quasi-random Sobol points.
+
+        Uses a single Sobol sampler seeded at construction so all random-phase
+        BO iterations draw from one deterministic low-discrepancy sequence.
+
+        Args:
+            n_samples: Number of points to pre-generate.
+
+        Returns:
+            Array of shape (n_samples, total_dims) in [0, 1].
+        """
+        try:
+            from scipy.stats.qmc import Sobol
+            # Use a fixed seed — NOT drawn from self._rng — so the sequence
+            # is identical regardless of any prior RNG consumption.
+            sampler = Sobol(d=self._total_dims, scramble=True, seed=42)
+            return sampler.random(n_samples)
+        except Exception:
+            # Fallback: uniform random (still deterministic via self._rng)
+            return self._rng.uniform(0, 1, (n_samples, self._total_dims))
 
     # ------------------------------------------------------------------
     # Public API
@@ -301,16 +331,22 @@ class BayesianOptimizer:
     # ------------------------------------------------------------------
 
     def _sobol_sample(self) -> np.ndarray:
-        """Draw a quasi-random sample from a Sobol sequence."""
-        try:
-            from scipy.stats.qmc import Sobol
-            sampler = Sobol(d=self._total_dims, scramble=True, seed=self._rng.integers(1000))
-            sample = sampler.random(1)[0]
-        except Exception:
-            sample = self._rng.uniform(0, 1, self._total_dims)
+        """Return the next point from the pre-generated Sobol sequence.
 
-        # Alpha: [0, 1]; arm weights: [0, 1] (will be normalized later)
-        return sample
+        Draws are consumed sequentially from the array generated at
+        construction time (``self._sobol_samples``).  If the pre-generated
+        supply is exhausted (shouldn't happen in normal use), falls back to
+        uniform random from ``self._rng``.
+
+        Alpha values are in [0, 1]; arm weights are in [0, 1] and will be
+        normalised to a simplex later in ``_vector_to_params``.
+        """
+        if self._sobol_idx < len(self._sobol_samples):
+            sample = self._sobol_samples[self._sobol_idx]
+            self._sobol_idx += 1
+            return sample
+        # Fallback if more random-phase samples are requested than pre-generated
+        return self._rng.uniform(0, 1, self._total_dims)
 
     def _bo_suggest(self) -> np.ndarray:
         """Use the selected backend to suggest the next point via EHVI."""
@@ -322,7 +358,14 @@ class BayesianOptimizer:
             return self._suggest_random_improvement()
 
     def _suggest_botorch(self) -> np.ndarray:
-        """Suggest next point using botorch GP + EHVI."""
+        """Suggest next point using botorch GP + EHVI.
+
+        Fix 3: ``torch.manual_seed`` is set to a deterministic value derived
+        from the current iteration before calling ``optimize_acqf``.  This
+        pins PyTorch's global RNG so the multi-start acquisition optimisation
+        produces identical candidates across runs regardless of how many
+        forward passes have been performed before this call.
+        """
         try:
             import torch
             from botorch.models import SingleTaskGP
@@ -355,6 +398,12 @@ class BayesianOptimizer:
                 ref_point=ref_point,
                 partitioning=partitioning,
             )
+
+            # Fix 3: Seed PyTorch before optimize_acqf so the multi-start
+            # random restarts and raw_samples initialisation are deterministic.
+            # Use iteration-specific seed so different BO steps are still
+            # exploring distinct regions of the space.
+            torch.manual_seed(42 + self._current_iteration)
 
             # Optimize acquisition
             bounds = torch.stack([
