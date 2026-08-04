@@ -48,6 +48,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--alpha", type=float, default=0.5)
     p.add_argument("--output-dir", default="results/isic2019")
     p.add_argument("--no-gradcam", action="store_true")
+    p.add_argument(
+        "--no-verbose", dest="verbose", action="store_false",
+        help="Suppress stage-level progress output.",
+    )
+    p.set_defaults(verbose=True)
     return p
 
 
@@ -62,103 +67,128 @@ def main() -> None:
         from base_paper.scoring.uncertainty import UncertaintyScorer
         from base_paper.evaluation.metrics import compute_apfd, compute_rauc
         from circuit_breaker.adapters.torchvision_adapter import GRADCAM_TARGET_LAYERS
+        from core.progress import ProgressReporter
     except ImportError as e:
         logger.error(f"Missing dependency: {e}")
         sys.exit(1)
 
-    # 1. Validate data directory
-    data_path = Path(args.data_dir)
-    if not data_path.exists():
-        logger.error(
-            f"Data directory not found: {data_path}\n"
-            "Please download ISIC 2019 from https://challenge.isic-archive.com/data/"
+    pr = ProgressReporter(total_stages=5, command="run-isic2019", verbose=args.verbose)
+    pr.start()
+
+    # ── Stage 1: Validate data directory ──────────────────────────────────
+    with pr.stage("Validating data directory"):
+        data_path = Path(args.data_dir)
+        if not data_path.exists():
+            logger.error(
+                f"Data directory not found: {data_path}\n"
+                "Please download ISIC 2019 from https://challenge.isic-archive.com/data/"
+            )
+            pr.warn(f"Data directory not found: {data_path}")
+            sys.exit(1)
+        pr.info(f"Data directory: {data_path}")
+
+    # ── Stage 2: Load model ───────────────────────────────────────────────
+    with pr.stage(f"Loading model ({args.arch}, {args.num_classes} classes)"):
+        logger.info(f"Loading {args.arch} (num_classes={args.num_classes}) ...")
+        model = load_model(
+            arch=args.arch,
+            num_classes=args.num_classes,
+            pretrained=(args.checkpoint is None),
+            checkpoint_path=args.checkpoint,
+            device=args.device,
         )
-        sys.exit(1)
+        pr.info(f"checkpoint: {args.checkpoint or 'ImageNet pretrained'}")
 
-    # 2. Model
-    logger.info(f"Loading {args.arch} (num_classes={args.num_classes}) ...")
-    model = load_model(
-        arch=args.arch,
-        num_classes=args.num_classes,
-        pretrained=(args.checkpoint is None),
-        checkpoint_path=args.checkpoint,
-        device=args.device,
-    )
+    # ── Stage 3: Load dataset ─────────────────────────────────────────────
+    with pr.stage(f"Loading ISIC2019 (max={args.max_samples})"):
+        logger.info(f"Loading ISIC2019 from {data_path} ...")
+        try:
+            images, labels = load_isic2019(
+                root=str(data_path),
+                max_samples=args.max_samples,
+            )
+        except Exception as e:
+            logger.error(f"Failed to load ISIC2019: {e}")
+            pr.warn(f"Failed to load ISIC2019: {e}")
+            sys.exit(1)
 
-    # 3. Dataset
-    logger.info(f"Loading ISIC2019 from {data_path} ...")
-    try:
-        images, labels = load_isic2019(
-            root=str(data_path),
-            max_samples=args.max_samples,
-        )
-    except Exception as e:
-        logger.error(f"Failed to load ISIC2019: {e}")
-        sys.exit(1)
+        preprocess = get_isic2019_transform(train=False)
+        logger.info(f"{len(images)} images loaded.")
+        pr.info(f"{len(images)} images loaded  |  {args.num_classes} classes")
 
-    preprocess = get_isic2019_transform(train=False)
-    logger.info(f"{len(images)} images loaded.")
+    # ── Stage 4: Compute scores ───────────────────────────────────────────
+    with pr.stage("Computing uncertainty & interpretability scores") as s:
+        registry = MRRegistry(use_defaults=True)
+        mrs = registry.get_all()
+        pr.info(f"{len(mrs)} metamorphic relations registered")
+        u_scorer = UncertaintyScorer(model, device=args.device)
 
-    # 4. Scoring
-    registry = MRRegistry(use_defaults=True)
-    mrs = registry.get_all()
-    u_scorer = UncertaintyScorer(model, device=args.device)
+        logger.info("Computing uncertainty scores ...")
+        s.substep("U-scoring (uncertainty) …")
+        t0 = time.time()
+        u_scores = u_scorer.score_batch(images, mrs, preprocess, verbose=True)
 
-    logger.info("Computing uncertainty scores ...")
-    t0 = time.time()
-    u_scores = u_scorer.score_batch(images, mrs, preprocess, verbose=True)
+        i_scores = np.zeros(len(images))
+        if not args.no_gradcam and args.arch in GRADCAM_TARGET_LAYERS:
+            from base_paper.scoring.interpretability import InterpretabilityScorer
+            target_layer = GRADCAM_TARGET_LAYERS[args.arch](model)
+            i_scorer = InterpretabilityScorer(model, target_layer, device=args.device)
+            logger.info("Computing interpretability scores ...")
+            s.substep("I-scoring (Grad-CAM drift) …")
+            i_scores = i_scorer.score_batch(images, mrs, preprocess, verbose=True)
+        else:
+            pr.info("Grad-CAM disabled — I-scores set to 0")
 
-    i_scores = np.zeros(len(images))
-    if not args.no_gradcam and args.arch in GRADCAM_TARGET_LAYERS:
-        from base_paper.scoring.interpretability import InterpretabilityScorer
-        target_layer = GRADCAM_TARGET_LAYERS[args.arch](model)
-        i_scorer = InterpretabilityScorer(model, target_layer, device=args.device)
-        logger.info("Computing interpretability scores ...")
-        i_scores = i_scorer.score_batch(images, mrs, preprocess, verbose=True)
+        elapsed = time.time() - t0
+        pr.info(f"Scoring complete in {elapsed:.1f}s")
 
-    elapsed = time.time() - t0
+    # ── Stage 5: Rank, evaluate, and save ─────────────────────────────────
+    with pr.stage("Ranking, evaluating (APFD / RAUC) and saving results"):
+        from scipy.stats import rankdata
+        combined = rankdata(u_scores) + rankdata(i_scores)
+        priority_order = list(np.argsort(-combined))
 
-    # 5. Ranking
-    from scipy.stats import rankdata
-    combined = rankdata(u_scores) + rankdata(i_scores)
-    priority_order = list(np.argsort(-combined))
+        import torch
+        model.eval()
+        fault_labels = []
+        with torch.no_grad():
+            for img, true_label in zip(images, labels):
+                t = preprocess(img).unsqueeze(0).to(args.device)
+                pred = int(model(t).argmax(dim=1).item())
+                fault_labels.append(pred != true_label)
 
-    # 6. Evaluate
-    import torch
-    model.eval()
-    fault_labels = []
-    with torch.no_grad():
-        for img, true_label in zip(images, labels):
-            t = preprocess(img).unsqueeze(0).to(args.device)
-            pred = int(model(t).argmax(dim=1).item())
-            fault_labels.append(pred != true_label)
+        apfd = compute_apfd(priority_order, fault_labels)
+        rauc = compute_rauc(priority_order, fault_labels)
 
-    apfd = compute_apfd(priority_order, fault_labels)
-    rauc = compute_rauc(priority_order, fault_labels)
+        print(f"\n{'='*50}")
+        print(f"  ISIC2019 Experiment — {args.arch}")
+        print(f"{'='*50}")
+        print(f"  Samples  : {len(images)}")
+        print(f"  Faults   : {sum(fault_labels)}")
+        print(f"  APFD     : {apfd:.4f}")
+        print(f"  RAUC     : {rauc:.4f}")
+        print(f"  Runtime  : {elapsed:.1f}s")
+        print(f"{'='*50}\n")
 
-    print(f"\n{'='*50}")
-    print(f"  ISIC2019 Experiment — {args.arch}")
-    print(f"{'='*50}")
-    print(f"  Samples  : {len(images)}")
-    print(f"  Faults   : {sum(fault_labels)}")
-    print(f"  APFD     : {apfd:.4f}")
-    print(f"  RAUC     : {rauc:.4f}")
-    print(f"  Runtime  : {elapsed:.1f}s")
-    print(f"{'='*50}\n")
+        pr.result("APFD", f"{apfd:.4f}")
+        pr.result("RAUC", f"{rauc:.4f}")
+        pr.result("Faults", f"{sum(fault_labels)}/{len(images)}")
 
-    # 7. Save
-    out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    results = {
-        "dataset": "isic2019", "arch": args.arch,
-        "num_samples": len(images), "num_faults": int(sum(fault_labels)),
-        "apfd": apfd, "rauc": rauc, "runtime_seconds": elapsed,
-        "priority_order": priority_order,
-    }
-    out_file = out_dir / "isic2019_results.json"
-    with open(out_file, "w") as f:
-        json.dump(results, f, indent=2, default=float)
-    logger.info(f"Results saved → {out_file}")
+        out_dir = Path(args.output_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        results = {
+            "dataset": "isic2019", "arch": args.arch,
+            "num_samples": len(images), "num_faults": int(sum(fault_labels)),
+            "apfd": apfd, "rauc": rauc, "runtime_seconds": elapsed,
+            "priority_order": priority_order,
+        }
+        out_file = out_dir / "isic2019_results.json"
+        with open(out_file, "w") as f:
+            json.dump(results, f, indent=2, default=float)
+        logger.info(f"Results saved → {out_file}")
+        pr.info(f"Results → {out_file}")
+
+    pr.finish(f"ISIC2019 / {args.arch}")
     sys.exit(0)
 
 

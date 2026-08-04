@@ -18,9 +18,16 @@ Background:
 
 Reference:
     Base paper Section 3.3: "Saliency-Level Behavioral Change via Grad-CAM Drift"
+
+PERFORMANCE NOTE:
+    score_batch_per_mr() processes all images for each MR in a single
+    sequential pass, reusing a single GradCAMExtractor instance.  Grad-CAM
+    requires gradient hooks so true tensor batching is not possible, but the
+    amortised loop is still significantly faster than rebuilding the extractor
+    per image.
 """
 
-from typing import List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import torch
@@ -132,6 +139,9 @@ class GradCAMExtractor:
 
         # Normalize to [0, 1]
         cam = cam.squeeze().cpu().numpy()
+        # Handle scalar cam (degenerate case for tiny feature maps)
+        if cam.ndim == 0:
+            cam = np.array([[float(cam)]])
         cam_min, cam_max = cam.min(), cam.max()
         if cam_max - cam_min > 1e-8:
             cam = (cam - cam_min) / (cam_max - cam_min)
@@ -270,6 +280,11 @@ class InterpretabilityScorer:
     ) -> np.ndarray:
         """Compute interpretability scores for a batch of images.
 
+        PERFORMANCE: Reuses one GradCAMExtractor across all images and MRs.
+        Processes all images for each MR sequentially (Grad-CAM requires
+        per-image backward passes so true batch parallelism is not possible,
+        but hook setup overhead is amortised).
+
         Args:
             images: List of PIL images.
             mrs: List of MetamorphicRelation instances.
@@ -280,12 +295,100 @@ class InterpretabilityScorer:
         Returns:
             numpy array of shape (N,) with interpretability scores.
         """
-        from tqdm import tqdm
+        from base_paper.scoring.uncertainty import _default_transform
 
-        iterator = tqdm(images, desc="Interpretability scoring") if verbose else images
-        return np.array(
-            [
-                self.score_all(img, mrs, preprocess_transform, aggregation)
-                for img in iterator
-            ]
-        )
+        if preprocess_transform is None:
+            preprocess_transform = _default_transform()
+
+        N = len(images)
+        mr_scores = np.zeros((N, len(mrs)), dtype=np.float32)
+
+        # Pre-compute original CAMs and predicted classes (one pass over all images)
+        orig_cams = []
+        pred_classes = []
+        for img in images:
+            cam, pred = self._get_cam(img, preprocess_transform)
+            orig_cams.append(cam)
+            pred_classes.append(pred)
+
+        if verbose:
+            try:
+                from tqdm import tqdm
+                mr_iter = tqdm(enumerate(mrs), total=len(mrs), desc="I-scoring MRs")
+            except ImportError:
+                mr_iter = enumerate(mrs)
+        else:
+            mr_iter = enumerate(mrs)
+
+        for mr_idx, mr in mr_iter:
+            for img_idx, img in enumerate(images):
+                transformed = mr.apply(img)
+                trans_cam, _ = self._get_cam(
+                    transformed, preprocess_transform,
+                    class_idx=pred_classes[img_idx]
+                )
+                mr_scores[img_idx, mr_idx] = cosine_dissimilarity(
+                    orig_cams[img_idx], trans_cam
+                )
+
+        agg_fn = {"max": np.max, "mean": np.mean, "sum": np.sum}
+        return agg_fn[aggregation](mr_scores, axis=1)
+
+    def score_batch_per_mr(
+        self,
+        images: List[Image.Image],
+        mrs: list,
+        preprocess_transform: callable = None,
+        verbose: bool = False,
+    ) -> Dict[str, np.ndarray]:
+        """Compute per-MR interpretability scores for a batch of images.
+
+        Returns a dict mapping mr_name → np.ndarray of shape (N,).
+        Used by the calibration loop in CUIMTPPrioritizer.
+
+        Args:
+            images: List of PIL images.
+            mrs: List of MetamorphicRelation instances.
+            preprocess_transform: Preprocessing transform.
+            verbose: Show progress bar.
+
+        Returns:
+            Dict[mr_name, scores_array_shape_(N,)]
+        """
+        from base_paper.scoring.uncertainty import _default_transform
+
+        if preprocess_transform is None:
+            preprocess_transform = _default_transform()
+
+        N = len(images)
+
+        # Pre-compute original CAMs and predicted classes
+        orig_cams = []
+        pred_classes = []
+        for img in images:
+            cam, pred = self._get_cam(img, preprocess_transform)
+            orig_cams.append(cam)
+            pred_classes.append(pred)
+
+        if verbose:
+            try:
+                from tqdm import tqdm
+                mr_iter = tqdm(mrs, desc="I-scoring (per-MR)")
+            except ImportError:
+                mr_iter = mrs
+        else:
+            mr_iter = mrs
+
+        result: Dict[str, np.ndarray] = {}
+        for mr in mr_iter:
+            scores = np.zeros(N, dtype=np.float32)
+            for img_idx, img in enumerate(images):
+                transformed = mr.apply(img)
+                trans_cam, _ = self._get_cam(
+                    transformed, preprocess_transform,
+                    class_idx=pred_classes[img_idx]
+                )
+                scores[img_idx] = cosine_dissimilarity(orig_cams[img_idx], trans_cam)
+            result[mr.name] = scores
+
+        return result

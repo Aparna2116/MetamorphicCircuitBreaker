@@ -1,1813 +1,1813 @@
 {
   "dataset": "cifar10",
   "arch": "resnet18",
-  "alpha": 0.7,
+  "alpha": 0.5,
   "max_samples": 200,
   "num_images": 200,
-  "num_faults": 170,
-  "apfd": 0.4985882352941176,
+  "num_faults": 184,
+  "apfd": 0.4981521739130435,
   "rauc": 0.0,
-  "runtime_seconds": 5.875518083572388,
+  "runtime_seconds": 22.619643449783325,
   "ranked_suite": [
     {
-      "test_id": 106,
-      "predicted_class": 1,
-      "uncertainty_score": 0.287920942530036,
+      "test_id": 23,
+      "predicted_class": 7,
+      "uncertainty_score": 0.3810740243643522,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.5015446597710252,
-      "adaptive_priority_score": 1.4747872481856883
+      "alpha_used": 0.5,
+      "cui_score": 0.6905370121821761,
+      "adaptive_priority_score": 1.2960873993350208
     },
     {
-      "test_id": 185,
-      "predicted_class": 9,
-      "uncertainty_score": 0.2196894083172083,
+      "test_id": 81,
+      "predicted_class": 7,
+      "uncertainty_score": 0.3361465958878398,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.45378258582204584,
-      "adaptive_priority_score": 1.364704346963186
+      "alpha_used": 0.5,
+      "cui_score": 0.6680732979439199,
+      "adaptive_priority_score": 1.2539246528741759
     },
     {
-      "test_id": 84,
-      "predicted_class": 1,
-      "uncertainty_score": 0.18072397261857986,
+      "test_id": 189,
+      "predicted_class": 7,
+      "uncertainty_score": 0.2542394232004881,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.42650678083300597,
-      "adaptive_priority_score": 1.2541390868849276
+      "alpha_used": 0.5,
+      "cui_score": 0.627119711600244,
+      "adaptive_priority_score": 1.1770577706054326
     },
     {
-      "test_id": 0,
-      "predicted_class": 9,
-      "uncertainty_score": 0.16151568479835987,
+      "test_id": 102,
+      "predicted_class": 7,
+      "uncertainty_score": 0.2459998782724142,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.41306097935885194,
-      "adaptive_priority_score": 1.2422383134661708
-    },
-    {
-      "test_id": 149,
-      "predicted_class": 3,
-      "uncertainty_score": 0.1375263980589807,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.39626847864128656,
-      "adaptive_priority_score": 1.2055912833873348
+      "alpha_used": 0.5,
+      "cui_score": 0.6229999391362071,
+      "adaptive_priority_score": 1.1693252594082528
     },
     {
       "test_id": 161,
       "predicted_class": 1,
-      "uncertainty_score": 0.14203732460737228,
+      "uncertainty_score": 0.24732089694589376,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.39942612722516063,
-      "adaptive_priority_score": 1.1745086854135665
+      "alpha_used": 0.5,
+      "cui_score": 0.6236604484729469,
+      "adaptive_priority_score": 1.1624731713694483
     },
     {
-      "test_id": 72,
-      "predicted_class": 4,
-      "uncertainty_score": 0.1252858592197299,
+      "test_id": 174,
+      "predicted_class": 7,
+      "uncertainty_score": 0.23634960502386093,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.38770010145381095,
-      "adaptive_priority_score": 1.1728543538287848
+      "alpha_used": 0.5,
+      "cui_score": 0.6181748025119305,
+      "adaptive_priority_score": 1.160268831340723
     },
     {
-      "test_id": 162,
-      "predicted_class": 6,
-      "uncertainty_score": 0.14040048141032457,
+      "test_id": 128,
+      "predicted_class": 7,
+      "uncertainty_score": 0.21150200814008713,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.39828033698722726,
-      "adaptive_priority_score": 1.1720712137311549
-    },
-    {
-      "test_id": 112,
-      "predicted_class": 6,
-      "uncertainty_score": 0.13817909080535173,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.39672536356374627,
-      "adaptive_priority_score": 1.1674951917222212
-    },
-    {
-      "test_id": 103,
-      "predicted_class": 9,
-      "uncertainty_score": 0.11160538252443075,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.37812376776710155,
-      "adaptive_priority_score": 1.1371682512387675
-    },
-    {
-      "test_id": 94,
-      "predicted_class": 6,
-      "uncertainty_score": 0.12178859859704971,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3852520190179348,
-      "adaptive_priority_score": 1.1337310923717774
-    },
-    {
-      "test_id": 73,
-      "predicted_class": 1,
-      "uncertainty_score": 0.1215421762317419,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3850795233622194,
-      "adaptive_priority_score": 1.1323226347406377
-    },
-    {
-      "test_id": 33,
-      "predicted_class": 1,
-      "uncertainty_score": 0.12052107881754637,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3843647551722825,
-      "adaptive_priority_score": 1.1302208657527895
-    },
-    {
-      "test_id": 188,
-      "predicted_class": 9,
-      "uncertainty_score": 0.1003355560824275,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3702348892576993,
-      "adaptive_priority_score": 1.1134432623766615
+      "alpha_used": 0.5,
+      "cui_score": 0.6057510040700436,
+      "adaptive_priority_score": 1.1369502715411224
     },
     {
       "test_id": 177,
-      "predicted_class": 4,
-      "uncertainty_score": 0.09673963952809572,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.367717747669667,
-      "adaptive_priority_score": 1.1124045614568001
-    },
-    {
-      "test_id": 115,
-      "predicted_class": 6,
-      "uncertainty_score": 0.1113539831712842,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.377947788219899,
-      "adaptive_priority_score": 1.1122359848764232
-    },
-    {
-      "test_id": 63,
-      "predicted_class": 4,
-      "uncertainty_score": 0.09068712033331394,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3634809842333198,
-      "adaptive_priority_score": 1.099587679480682
-    },
-    {
-      "test_id": 165,
-      "predicted_class": 9,
-      "uncertainty_score": 0.091703443787992,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.36419241065159447,
-      "adaptive_priority_score": 1.095271130880595
-    },
-    {
-      "test_id": 53,
-      "predicted_class": 4,
-      "uncertainty_score": 0.08850527252070606,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3619536907644943,
-      "adaptive_priority_score": 1.0949673742814592
-    },
-    {
-      "test_id": 121,
-      "predicted_class": 6,
-      "uncertainty_score": 0.10213212110102177,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3714924847707153,
-      "adaptive_priority_score": 1.0932391260158505
-    },
-    {
-      "test_id": 130,
-      "predicted_class": 6,
-      "uncertainty_score": 0.09803728084079921,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3686260965885595,
-      "adaptive_priority_score": 1.084803833676044
-    },
-    {
-      "test_id": 187,
-      "predicted_class": 6,
-      "uncertainty_score": 0.09377967938780785,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.36564577557146555,
-      "adaptive_priority_score": 1.0760332564031674
-    },
-    {
-      "test_id": 65,
-      "predicted_class": 6,
-      "uncertainty_score": 0.09301791479811072,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3651125403586776,
-      "adaptive_priority_score": 1.07446403596968
-    },
-    {
-      "test_id": 139,
-      "predicted_class": 9,
-      "uncertainty_score": 0.08093658927828074,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35665561249479655,
-      "adaptive_priority_score": 1.0726049873834096
-    },
-    {
-      "test_id": 155,
-      "predicted_class": 6,
-      "uncertainty_score": 0.09180435095913708,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.364263045671396,
-      "adaptive_priority_score": 1.0719641177545054
-    },
-    {
-      "test_id": 181,
-      "predicted_class": 5,
-      "uncertainty_score": 0.09217068273574114,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3645194779150188,
-      "adaptive_priority_score": 1.0705888657362093
-    },
-    {
-      "test_id": 71,
       "predicted_class": 1,
-      "uncertainty_score": 0.09108540415763855,
+      "uncertainty_score": 0.20827754773199558,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.36375978291034705,
-      "adaptive_priority_score": 1.069632142995786
+      "alpha_used": 0.5,
+      "cui_score": 0.6041387738659978,
+      "adaptive_priority_score": 1.1260857059684466
     },
     {
-      "test_id": 134,
-      "predicted_class": 4,
-      "uncertainty_score": 0.07637709239497781,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3534639646764845,
-      "adaptive_priority_score": 1.0692846051312883
-    },
-    {
-      "test_id": 129,
-      "predicted_class": 4,
-      "uncertainty_score": 0.07508836407214403,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35256185485050084,
-      "adaptive_priority_score": 1.0665555796988233
-    },
-    {
-      "test_id": 48,
-      "predicted_class": 9,
-      "uncertainty_score": 0.07733861589804292,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3541370311286301,
-      "adaptive_priority_score": 1.0650306135621637
-    },
-    {
-      "test_id": 47,
-      "predicted_class": 9,
-      "uncertainty_score": 0.07680052611976862,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35376036828383806,
-      "adaptive_priority_score": 1.0638978388861675
-    },
-    {
-      "test_id": 74,
-      "predicted_class": 4,
-      "uncertainty_score": 0.073575459420681,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35150282159447677,
-      "adaptive_priority_score": 1.063351835979078
-    },
-    {
-      "test_id": 38,
-      "predicted_class": 4,
-      "uncertainty_score": 0.07355603878386319,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3514892271487043,
-      "adaptive_priority_score": 1.0633107106225141
-    },
-    {
-      "test_id": 95,
-      "predicted_class": 4,
-      "uncertainty_score": 0.0734531506896019,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3514172054827214,
-      "adaptive_priority_score": 1.0630928336495618
-    },
-    {
-      "test_id": 159,
-      "predicted_class": 4,
-      "uncertainty_score": 0.07305227033793926,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35113658923655755,
-      "adaptive_priority_score": 1.06224392495742
-    },
-    {
-      "test_id": 79,
+      "test_id": 191,
       "predicted_class": 7,
-      "uncertainty_score": 0.08255476038902998,
+      "uncertainty_score": 0.1960787670686841,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35778833227232104,
-      "adaptive_priority_score": 1.062112444719997
-    },
-    {
-      "test_id": 22,
-      "predicted_class": 3,
-      "uncertainty_score": 0.06933284178376198,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3485329892486334,
-      "adaptive_priority_score": 1.0603627501531618
-    },
-    {
-      "test_id": 102,
-      "predicted_class": 1,
-      "uncertainty_score": 0.08628011029213667,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.36039607720449574,
-      "adaptive_priority_score": 1.0597411987199488
-    },
-    {
-      "test_id": 189,
-      "predicted_class": 0,
-      "uncertainty_score": 0.04470658302307129,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33129460811614997,
-      "adaptive_priority_score": 1.0582614366576768
-    },
-    {
-      "test_id": 58,
-      "predicted_class": 9,
-      "uncertainty_score": 0.07311050314456224,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3511773522011936,
-      "adaptive_priority_score": 1.0561296842976107
-    },
-    {
-      "test_id": 2,
-      "predicted_class": 1,
-      "uncertainty_score": 0.08149634534493089,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35704744174145164,
-      "adaptive_priority_score": 1.04989456834814
-    },
-    {
-      "test_id": 60,
-      "predicted_class": 9,
-      "uncertainty_score": 0.06921122968196869,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3484478607773781,
-      "adaptive_priority_score": 1.0479210202204474
-    },
-    {
-      "test_id": 175,
-      "predicted_class": 4,
-      "uncertainty_score": 0.06600928166881204,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3462064971681685,
-      "adaptive_priority_score": 1.047329613804278
-    },
-    {
-      "test_id": 14,
-      "predicted_class": 4,
-      "uncertainty_score": 0.0650011426769197,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34550079987384386,
-      "adaptive_priority_score": 1.0451947674603381
-    },
-    {
-      "test_id": 171,
-      "predicted_class": 4,
-      "uncertainty_score": 0.06339726899750531,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3443780882982538,
-      "adaptive_priority_score": 1.0417983867150478
-    },
-    {
-      "test_id": 27,
-      "predicted_class": 9,
-      "uncertainty_score": 0.06603113329038024,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3462217933032662,
-      "adaptive_priority_score": 1.0412263517746527
-    },
-    {
-      "test_id": 197,
-      "predicted_class": 4,
-      "uncertainty_score": 0.06287394324317575,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34401176027022307,
-      "adaptive_priority_score": 1.0406901862761153
-    },
-    {
-      "test_id": 88,
-      "predicted_class": 4,
-      "uncertainty_score": 0.0627828910946846,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34394802376627925,
-      "adaptive_priority_score": 1.040497373233591
-    },
-    {
-      "test_id": 20,
-      "predicted_class": 4,
-      "uncertainty_score": 0.06221561972051859,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3435509338043631,
-      "adaptive_priority_score": 1.0392961130612342
-    },
-    {
-      "test_id": 82,
-      "predicted_class": 6,
-      "uncertainty_score": 0.07540867477655411,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.35278607234358794,
-      "adaptive_priority_score": 1.038189339516544
-    },
-    {
-      "test_id": 182,
-      "predicted_class": 4,
-      "uncertainty_score": 0.06065702368505299,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3424599165795371,
-      "adaptive_priority_score": 1.035995612758446
-    },
-    {
-      "test_id": 198,
-      "predicted_class": 9,
-      "uncertainty_score": 0.06316610239446163,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3442162716761232,
-      "adaptive_priority_score": 1.0351949522278132
-    },
-    {
-      "test_id": 7,
-      "predicted_class": 6,
-      "uncertainty_score": 0.07387543981894851,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.351712807873264,
-      "adaptive_priority_score": 1.0350309049327462
-    },
-    {
-      "test_id": 6,
-      "predicted_class": 4,
-      "uncertainty_score": 0.05960660148411989,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34172462103888396,
-      "adaptive_priority_score": 1.0337712270206756
-    },
-    {
-      "test_id": 76,
-      "predicted_class": 4,
-      "uncertainty_score": 0.05938663939014077,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3415706475730986,
-      "adaptive_priority_score": 1.03330543284357
-    },
-    {
-      "test_id": 9,
-      "predicted_class": 4,
-      "uncertainty_score": 0.059133230708539486,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3413932614959777,
-      "adaptive_priority_score": 1.03276881180045
-    },
-    {
-      "test_id": 157,
-      "predicted_class": 3,
-      "uncertainty_score": 0.05528951296582818,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33870265907607977,
-      "adaptive_priority_score": 1.0304553489652457
-    },
-    {
-      "test_id": 18,
-      "predicted_class": 4,
-      "uncertainty_score": 0.05779895465821028,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34045926826074724,
-      "adaptive_priority_score": 1.0299433339935602
-    },
-    {
-      "test_id": 107,
-      "predicted_class": 6,
-      "uncertainty_score": 0.07091467978898436,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3496402758522891,
-      "adaptive_priority_score": 1.028931796099767
-    },
-    {
-      "test_id": 125,
-      "predicted_class": 9,
-      "uncertainty_score": 0.05941766640171409,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3415923664811999,
-      "adaptive_priority_score": 1.027303827849287
-    },
-    {
-      "test_id": 151,
-      "predicted_class": 1,
-      "uncertainty_score": 0.07012610812671483,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34908827568870043,
-      "adaptive_priority_score": 1.0264907171215139
-    },
-    {
-      "test_id": 199,
-      "predicted_class": 6,
-      "uncertainty_score": 0.0697068318258971,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.348794782278128,
-      "adaptive_priority_score": 1.026443652479208
-    },
-    {
-      "test_id": 123,
-      "predicted_class": 6,
-      "uncertainty_score": 0.0694337747991085,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.348603642359376,
-      "adaptive_priority_score": 1.0258811602450728
-    },
-    {
-      "test_id": 26,
-      "predicted_class": 9,
-      "uncertainty_score": 0.05673802504315972,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3397166175302119,
-      "adaptive_priority_score": 1.0216627062478756
-    },
-    {
-      "test_id": 66,
-      "predicted_class": 4,
-      "uncertainty_score": 0.052765059284865856,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33693554149940613,
-      "adaptive_priority_score": 1.0192835011530617
-    },
-    {
-      "test_id": 133,
-      "predicted_class": 9,
-      "uncertainty_score": 0.05532127246260643,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33872489072382456,
-      "adaptive_priority_score": 1.01868019011358
-    },
-    {
-      "test_id": 52,
-      "predicted_class": 6,
-      "uncertainty_score": 0.06489909300580621,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3454293651040644,
-      "adaptive_priority_score": 1.0165398027894281
-    },
-    {
-      "test_id": 152,
-      "predicted_class": 6,
-      "uncertainty_score": 0.06482321175280958,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3453762482269668,
-      "adaptive_priority_score": 1.0163834888647179
-    },
-    {
-      "test_id": 29,
-      "predicted_class": 9,
-      "uncertainty_score": 0.053326837019994855,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33732878591399645,
-      "adaptive_priority_score": 1.0144815488207741
-    },
-    {
-      "test_id": 142,
-      "predicted_class": 6,
-      "uncertainty_score": 0.06339155207388103,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34437408645171674,
-      "adaptive_priority_score": 1.0134342974053614
-    },
-    {
-      "test_id": 132,
-      "predicted_class": 9,
-      "uncertainty_score": 0.05175022780895233,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3362251594662667,
-      "adaptive_priority_score": 1.0111625060507394
-    },
-    {
-      "test_id": 17,
-      "predicted_class": 9,
-      "uncertainty_score": 0.05166792729869485,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3361675491090864,
-      "adaptive_priority_score": 1.0109892488405017
-    },
-    {
-      "test_id": 35,
-      "predicted_class": 1,
-      "uncertainty_score": 0.06176186422817409,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34323330495972193,
-      "adaptive_priority_score": 1.00927423200623
-    },
-    {
-      "test_id": 190,
-      "predicted_class": 6,
-      "uncertainty_score": 0.06128476420417428,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.342899334942922,
-      "adaptive_priority_score": 1.0090943548313942
-    },
-    {
-      "test_id": 145,
-      "predicted_class": 1,
-      "uncertainty_score": 0.061475942842662334,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34303315998986367,
-      "adaptive_priority_score": 1.0086857076473619
-    },
-    {
-      "test_id": 12,
-      "predicted_class": 9,
-      "uncertainty_score": 0.04981990158557892,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33487393110990527,
-      "adaptive_priority_score": 1.0070988260654754
-    },
-    {
-      "test_id": 166,
-      "predicted_class": 9,
-      "uncertainty_score": 0.04954919591546059,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33468443714082247,
-      "adaptive_priority_score": 1.0065289424881625
-    },
-    {
-      "test_id": 184,
-      "predicted_class": 3,
-      "uncertainty_score": 0.04371594404801726,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33060116083361213,
-      "adaptive_priority_score": 1.0058076765160366
+      "alpha_used": 0.5,
+      "cui_score": 0.598039383534342,
+      "adaptive_priority_score": 1.122476124567898
     },
     {
       "test_id": 170,
       "predicted_class": 4,
-      "uncertainty_score": 0.04592512408271432,
+      "uncertainty_score": 0.16860702028498054,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3321475868579001,
-      "adaptive_priority_score": 1.0047991782803887
-    },
-    {
-      "test_id": 68,
-      "predicted_class": 6,
-      "uncertainty_score": 0.059071217430755496,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3413498522015289,
-      "adaptive_priority_score": 1.0045344909649079
-    },
-    {
-      "test_id": 19,
-      "predicted_class": 6,
-      "uncertainty_score": 0.05879954469855875,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.34115968128899116,
-      "adaptive_priority_score": 1.0039748503510615
-    },
-    {
-      "test_id": 91,
-      "predicted_class": 4,
-      "uncertainty_score": 0.045490436255931854,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33184330537915235,
-      "adaptive_priority_score": 1.003878678502853
-    },
-    {
-      "test_id": 127,
-      "predicted_class": 9,
-      "uncertainty_score": 0.04820412164554,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33374288515187805,
-      "adaptive_priority_score": 1.0036973219448653
-    },
-    {
-      "test_id": 8,
-      "predicted_class": 4,
-      "uncertainty_score": 0.042966701090335846,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33007669076323515,
-      "adaptive_priority_score": 0.9985343888417298
+      "alpha_used": 0.5,
+      "cui_score": 0.5843035101424903,
+      "adaptive_priority_score": 1.11707103658376
     },
     {
       "test_id": 196,
-      "predicted_class": 1,
-      "uncertainty_score": 0.05576228816062212,
+      "predicted_class": 7,
+      "uncertainty_score": 0.18471284676343203,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3390336017124355,
-      "adaptive_priority_score": 0.9969250450004514
+      "alpha_used": 0.5,
+      "cui_score": 0.592356423381716,
+      "adaptive_priority_score": 1.1118096245616704
     },
     {
-      "test_id": 25,
+      "test_id": 141,
       "predicted_class": 9,
-      "uncertainty_score": 0.04445806739386171,
+      "uncertainty_score": 0.18929229211062193,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3311206471757032,
-      "adaptive_priority_score": 0.9958112115548532
-    },
-    {
-      "test_id": 126,
-      "predicted_class": 0,
-      "uncertainty_score": 0.01672875601798296,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3117101292125881,
-      "adaptive_priority_score": 0.995702317755841
-    },
-    {
-      "test_id": 172,
-      "predicted_class": 0,
-      "uncertainty_score": 0.016713057411834598,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31169914018828426,
-      "adaptive_priority_score": 0.9956672152809972
-    },
-    {
-      "test_id": 86,
-      "predicted_class": 4,
-      "uncertainty_score": 0.041333292378112674,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3289333046646789,
-      "adaptive_priority_score": 0.9950754643824109
-    },
-    {
-      "test_id": 192,
-      "predicted_class": 4,
-      "uncertainty_score": 0.04074798384681344,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32852358869276943,
-      "adaptive_priority_score": 0.9938360085254605
-    },
-    {
-      "test_id": 128,
-      "predicted_class": 4,
-      "uncertainty_score": 0.040327520575374365,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3282292644027621,
-      "adaptive_priority_score": 0.9929456308245567
-    },
-    {
-      "test_id": 78,
-      "predicted_class": 4,
-      "uncertainty_score": 0.04032687982544303,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32822881587781016,
-      "adaptive_priority_score": 0.9929442739653741
-    },
-    {
-      "test_id": 122,
-      "predicted_class": 4,
-      "uncertainty_score": 0.0397884976118803,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32785194832831627,
-      "adaptive_priority_score": 0.9918041898008788
-    },
-    {
-      "test_id": 158,
-      "predicted_class": 9,
-      "uncertainty_score": 0.042496147798374295,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32974730345886205,
-      "adaptive_priority_score": 0.9916810219027922
-    },
-    {
-      "test_id": 124,
-      "predicted_class": 4,
-      "uncertainty_score": 0.039335711393505335,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32753499797545377,
-      "adaptive_priority_score": 0.9908453646679775
-    },
-    {
-      "test_id": 83,
-      "predicted_class": 3,
-      "uncertainty_score": 0.036649826215580106,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3256548783509061,
-      "adaptive_priority_score": 0.9907593056065759
-    },
-    {
-      "test_id": 191,
-      "predicted_class": 3,
-      "uncertainty_score": 0.03659823536872864,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3256187647581101,
-      "adaptive_priority_score": 0.9906494350641699
-    },
-    {
-      "test_id": 30,
-      "predicted_class": 6,
-      "uncertainty_score": 0.05229186115320772,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33660430280724546,
-      "adaptive_priority_score": 0.9905691471559381
-    },
-    {
-      "test_id": 108,
-      "predicted_class": 9,
-      "uncertainty_score": 0.04189512226730585,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32932658558711414,
-      "adaptive_priority_score": 0.9904157562748056
-    },
-    {
-      "test_id": 109,
-      "predicted_class": 1,
-      "uncertainty_score": 0.05248518567532301,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33673962997272616,
-      "adaptive_priority_score": 0.9901796431633224
-    },
-    {
-      "test_id": 43,
-      "predicted_class": 6,
-      "uncertainty_score": 0.05135466763749719,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33594826734624805,
-      "adaptive_priority_score": 0.988638546502041
-    },
-    {
-      "test_id": 75,
-      "predicted_class": 9,
-      "uncertainty_score": 0.04087028652429581,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3286092005670071,
-      "adaptive_priority_score": 0.9882582947811857
-    },
-    {
-      "test_id": 104,
-      "predicted_class": 4,
-      "uncertainty_score": 0.03787130187265575,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32650991131085905,
-      "adaptive_priority_score": 0.9877443147762869
-    },
-    {
-      "test_id": 57,
-      "predicted_class": 6,
-      "uncertainty_score": 0.04996998002752662,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3349789860192687,
-      "adaptive_priority_score": 0.9857861166031577
-    },
-    {
-      "test_id": 46,
-      "predicted_class": 9,
-      "uncertainty_score": 0.03908361936919391,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3273585335584358,
-      "adaptive_priority_score": 0.9844970426826531
-    },
-    {
-      "test_id": 45,
-      "predicted_class": 4,
-      "uncertainty_score": 0.03611564263701439,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3252809498459101,
-      "adaptive_priority_score": 0.9840265112486423
-    },
-    {
-      "test_id": 77,
-      "predicted_class": 9,
-      "uncertainty_score": 0.03844964946620166,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32691475462634123,
-      "adaptive_priority_score": 0.9831624232930108
-    },
-    {
-      "test_id": 56,
-      "predicted_class": 4,
-      "uncertainty_score": 0.035371601581573486,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3247601211071015,
-      "adaptive_priority_score": 0.982450921632802
-    },
-    {
-      "test_id": 173,
-      "predicted_class": 0,
-      "uncertainty_score": 0.00987450685352087,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30691215479746464,
-      "adaptive_priority_score": 0.9803760456910231
-    },
-    {
-      "test_id": 167,
-      "predicted_class": 6,
-      "uncertainty_score": 0.04652173677459359,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.33256521574221554,
-      "adaptive_priority_score": 0.9786828016876021
-    },
-    {
-      "test_id": 143,
-      "predicted_class": 9,
-      "uncertainty_score": 0.03460610518231988,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32422427362762396,
-      "adaptive_priority_score": 0.9750710790477929
-    },
-    {
-      "test_id": 101,
-      "predicted_class": 3,
-      "uncertainty_score": 0.02881972794421017,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32017380956094715,
-      "adaptive_priority_score": 0.974083922342487
-    },
-    {
-      "test_id": 110,
-      "predicted_class": 9,
-      "uncertainty_score": 0.03380226204171777,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3236615834292025,
-      "adaptive_priority_score": 0.9733788462830907
-    },
-    {
-      "test_id": 140,
-      "predicted_class": 6,
-      "uncertainty_score": 0.0434075475204736,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3303852832643316,
-      "adaptive_priority_score": 0.9722676315977784
-    },
-    {
-      "test_id": 174,
-      "predicted_class": 4,
-      "uncertainty_score": 0.02992079919204116,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32094455943442884,
-      "adaptive_priority_score": 0.9709082418570798
-    },
-    {
-      "test_id": 81,
-      "predicted_class": 1,
-      "uncertainty_score": 0.04285181174054742,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32999626821838324,
-      "adaptive_priority_score": 0.970350852782525
-    },
-    {
-      "test_id": 31,
-      "predicted_class": 0,
-      "uncertainty_score": 0.00522382854251191,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30365667997975837,
-      "adaptive_priority_score": 0.9699770130077598
-    },
-    {
-      "test_id": 153,
-      "predicted_class": 4,
-      "uncertainty_score": 0.029361659311689436,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32055316151818264,
-      "adaptive_priority_score": 0.9697242010264803
-    },
-    {
-      "test_id": 176,
-      "predicted_class": 3,
-      "uncertainty_score": 0.026474054146092385,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3185318379022647,
-      "adaptive_priority_score": 0.9690884538003913
-    },
-    {
-      "test_id": 92,
-      "predicted_class": 4,
-      "uncertainty_score": 0.028976861387491226,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3202838029712439,
-      "adaptive_priority_score": 0.968909348661641
-    },
-    {
-      "test_id": 154,
-      "predicted_class": 1,
-      "uncertainty_score": 0.04145859321579337,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3290210152510554,
-      "adaptive_priority_score": 0.9674831308121088
-    },
-    {
-      "test_id": 195,
-      "predicted_class": 9,
-      "uncertainty_score": 0.030707412981428206,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3214951890869998,
-      "adaptive_priority_score": 0.9668636386298823
-    },
-    {
-      "test_id": 16,
-      "predicted_class": 4,
-      "uncertainty_score": 0.02717104461044073,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31901973122730853,
-      "adaptive_priority_score": 0.9650853309663472
-    },
-    {
-      "test_id": 23,
-      "predicted_class": 4,
-      "uncertainty_score": 0.02702641556970775,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3189184908987955,
-      "adaptive_priority_score": 0.9647790629008133
-    },
-    {
-      "test_id": 51,
-      "predicted_class": 6,
-      "uncertainty_score": 0.03932745079509914,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32752921555656944,
-      "adaptive_priority_score": 0.9638627106567718
-    },
-    {
-      "test_id": 93,
-      "predicted_class": 9,
-      "uncertainty_score": 0.028971952851861715,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32028036699630325,
-      "adaptive_priority_score": 0.963210186426649
-    },
-    {
-      "test_id": 54,
-      "predicted_class": 1,
-      "uncertainty_score": 0.039326028898358345,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32752822022885086,
-      "adaptive_priority_score": 0.9630935814070618
-    },
-    {
-      "test_id": 80,
-      "predicted_class": 1,
-      "uncertainty_score": 0.03870389750227332,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32709272825159136,
-      "adaptive_priority_score": 0.9618130214365047
-    },
-    {
-      "test_id": 13,
-      "predicted_class": 3,
-      "uncertainty_score": 0.022309046937152743,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.315616332856007,
-      "adaptive_priority_score": 0.9602184384953842
-    },
-    {
-      "test_id": 59,
-      "predicted_class": 4,
-      "uncertainty_score": 0.024618292693048716,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31723280488513417,
-      "adaptive_priority_score": 0.9596795951088336
+      "alpha_used": 0.5,
+      "cui_score": 0.594646146055311,
+      "adaptive_priority_score": 1.1072330999699072
     },
     {
       "test_id": 1,
-      "predicted_class": 4,
-      "uncertainty_score": 0.024502831511199474,
+      "predicted_class": 1,
+      "uncertainty_score": 0.18227161606773734,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3171519820578397,
-      "adaptive_priority_score": 0.9594350932257398
+      "alpha_used": 0.5,
+      "cui_score": 0.5911358080338687,
+      "adaptive_priority_score": 1.1018488011509378
     },
     {
-      "test_id": 183,
-      "predicted_class": 6,
-      "uncertainty_score": 0.036892769508995116,
+      "test_id": 159,
+      "predicted_class": 5,
+      "uncertainty_score": 0.16802268102765083,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32582493865629664,
-      "adaptive_priority_score": 0.9588473139386033
+      "alpha_used": 0.5,
+      "cui_score": 0.5840113405138254,
+      "adaptive_priority_score": 1.100418285794047
     },
     {
-      "test_id": 3,
-      "predicted_class": 4,
-      "uncertainty_score": 0.024215221405029297,
+      "test_id": 135,
+      "predicted_class": 1,
+      "uncertainty_score": 0.1789527302607894,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31695065498352054,
-      "adaptive_priority_score": 0.9588260468654903
+      "alpha_used": 0.5,
+      "cui_score": 0.5894763651303947,
+      "adaptive_priority_score": 1.098755679149324
     },
     {
-      "test_id": 62,
-      "predicted_class": 9,
-      "uncertainty_score": 0.026443152222782373,
+      "test_id": 42,
+      "predicted_class": 7,
+      "uncertainty_score": 0.16991585679352283,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3185102065559477,
-      "adaptive_priority_score": 0.9578866113859733
+      "alpha_used": 0.5,
+      "cui_score": 0.5849579283967614,
+      "adaptive_priority_score": 1.0979231913149712
     },
     {
-      "test_id": 119,
-      "predicted_class": 9,
-      "uncertainty_score": 0.0263669416308403,
+      "test_id": 99,
+      "predicted_class": 1,
+      "uncertainty_score": 0.17745989374816418,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3184568591415883,
-      "adaptive_priority_score": 0.9577261745368076
+      "alpha_used": 0.5,
+      "cui_score": 0.5887299468740821,
+      "adaptive_priority_score": 1.0973643913103914
     },
     {
-      "test_id": 36,
-      "predicted_class": 9,
-      "uncertainty_score": 0.025688017951324582,
+      "test_id": 71,
+      "predicted_class": 1,
+      "uncertainty_score": 0.174832034856081,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3179816125659273,
-      "adaptive_priority_score": 0.9562969194531005
+      "alpha_used": 0.5,
+      "cui_score": 0.5874160174280405,
+      "adaptive_priority_score": 1.094915289826025
     },
     {
-      "test_id": 69,
-      "predicted_class": 9,
-      "uncertainty_score": 0.025491195963695645,
+      "test_id": 6,
+      "predicted_class": 7,
+      "uncertainty_score": 0.16106271464377642,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.317843837174587,
-      "adaptive_priority_score": 0.9558825741667426
-    },
-    {
-      "test_id": 44,
-      "predicted_class": 9,
-      "uncertainty_score": 0.024295137729495764,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3170065964106471,
-      "adaptive_priority_score": 0.9533646588793288
-    },
-    {
-      "test_id": 87,
-      "predicted_class": 6,
-      "uncertainty_score": 0.034079067409038544,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.323855347186327,
-      "adaptive_priority_score": 0.9530511416188139
+      "alpha_used": 0.5,
+      "cui_score": 0.5805313573218882,
+      "adaptive_priority_score": 1.0896148415941158
     },
     {
       "test_id": 111,
-      "predicted_class": 1,
-      "uncertainty_score": 0.034319739788770676,
+      "predicted_class": 7,
+      "uncertainty_score": 0.15693001169711351,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3240238178521395,
-      "adaptive_priority_score": 0.9527889199237853
+      "alpha_used": 0.5,
+      "cui_score": 0.5784650058485568,
+      "adaptive_priority_score": 1.0857364512110732
     },
     {
-      "test_id": 39,
-      "predicted_class": 3,
-      "uncertainty_score": 0.01757599040865898,
+      "test_id": 60,
+      "predicted_class": 5,
+      "uncertainty_score": 0.14644992724061012,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3123031932860613,
-      "adaptive_priority_score": 0.9501386759064757
+      "alpha_used": 0.5,
+      "cui_score": 0.5732249636203051,
+      "adaptive_priority_score": 1.0800941490047629
+    },
+    {
+      "test_id": 0,
+      "predicted_class": 5,
+      "uncertainty_score": 0.1426787730306387,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5713393865153193,
+      "adaptive_priority_score": 1.0765412667546077
+    },
+    {
+      "test_id": 38,
+      "predicted_class": 7,
+      "uncertainty_score": 0.14275900134816766,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5713795006740838,
+      "adaptive_priority_score": 1.072437476916362
     },
     {
       "test_id": 193,
       "predicted_class": 1,
-      "uncertainty_score": 0.033001840114593506,
+      "uncertainty_score": 0.15063331555575132,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3231012880802155,
-      "adaptive_priority_score": 0.9500762300023607
+      "alpha_used": 0.5,
+      "cui_score": 0.5753166577778757,
+      "adaptive_priority_score": 1.072362663603686
+    },
+    {
+      "test_id": 173,
+      "predicted_class": 1,
+      "uncertainty_score": 0.15056947246193886,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5752847362309694,
+      "adaptive_priority_score": 1.0723031633708944
+    },
+    {
+      "test_id": 176,
+      "predicted_class": 7,
+      "uncertainty_score": 0.13683936279267073,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5684196813963354,
+      "adaptive_priority_score": 1.0668821128989057
+    },
+    {
+      "test_id": 115,
+      "predicted_class": 1,
+      "uncertainty_score": 0.14264539908617735,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5713226995430887,
+      "adaptive_priority_score": 1.0649181169647606
+    },
+    {
+      "test_id": 133,
+      "predicted_class": 1,
+      "uncertainty_score": 0.14133266918361187,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5706663345918059,
+      "adaptive_priority_score": 1.0636946841683381
+    },
+    {
+      "test_id": 119,
+      "predicted_class": 1,
+      "uncertainty_score": 0.13223660457879305,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5661183022893965,
+      "adaptive_priority_score": 1.0552173700352745
+    },
+    {
+      "test_id": 92,
+      "predicted_class": 5,
+      "uncertainty_score": 0.11800747364759445,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5590037368237972,
+      "adaptive_priority_score": 1.0532979261787936
+    },
+    {
+      "test_id": 3,
+      "predicted_class": 1,
+      "uncertainty_score": 0.12944844085723162,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5647242204286158,
+      "adaptive_priority_score": 1.052618868293151
+    },
+    {
+      "test_id": 44,
+      "predicted_class": 7,
+      "uncertainty_score": 0.11885962169617414,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5594298108480871,
+      "adaptive_priority_score": 1.0500087842667198
+    },
+    {
+      "test_id": 106,
+      "predicted_class": 3,
+      "uncertainty_score": 0.07702245842665434,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5385112292133272,
+      "adaptive_priority_score": 1.043556874833027
+    },
+    {
+      "test_id": 188,
+      "predicted_class": 1,
+      "uncertainty_score": 0.11932179564610124,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5596608978230506,
+      "adaptive_priority_score": 1.0431810777432293
+    },
+    {
+      "test_id": 127,
+      "predicted_class": 1,
+      "uncertainty_score": 0.11606810544617474,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5580340527230874,
+      "adaptive_priority_score": 1.0401487164842915
+    },
+    {
+      "test_id": 33,
+      "predicted_class": 7,
+      "uncertainty_score": 0.10739545524120331,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5536977276206017,
+      "adaptive_priority_score": 1.0392500838465843
+    },
+    {
+      "test_id": 117,
+      "predicted_class": 1,
+      "uncertainty_score": 0.1119310799986124,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5559655399993062,
+      "adaptive_priority_score": 1.0362931079525661
+    },
+    {
+      "test_id": 63,
+      "predicted_class": 1,
+      "uncertainty_score": 0.10888765007257462,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5544438250362873,
+      "adaptive_priority_score": 1.0334567042278915
+    },
+    {
+      "test_id": 104,
+      "predicted_class": 1,
+      "uncertainty_score": 0.10467217676341534,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5523360883817077,
+      "adaptive_priority_score": 1.0295279841699494
+    },
+    {
+      "test_id": 121,
+      "predicted_class": 1,
+      "uncertainty_score": 0.10319718439131975,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5515985921956599,
+      "adaptive_priority_score": 1.028153326642176
+    },
+    {
+      "test_id": 46,
+      "predicted_class": 1,
+      "uncertainty_score": 0.10053718229755759,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5502685911487788,
+      "adaptive_priority_score": 1.0256742684644797
+    },
+    {
+      "test_id": 91,
+      "predicted_class": 7,
+      "uncertainty_score": 0.09264468494802713,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5463223424740136,
+      "adaptive_priority_score": 1.0254070260740147
+    },
+    {
+      "test_id": 14,
+      "predicted_class": 1,
+      "uncertainty_score": 0.1002026405185461,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.550101320259273,
+      "adaptive_priority_score": 1.0253624835470978
+    },
+    {
+      "test_id": 112,
+      "predicted_class": 3,
+      "uncertainty_score": 0.05769787589088082,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5288489379454404,
+      "adaptive_priority_score": 1.0248327518579645
     },
     {
       "test_id": 136,
-      "predicted_class": 4,
-      "uncertainty_score": 0.01990501652471721,
+      "predicted_class": 7,
+      "uncertainty_score": 0.0911631896160543,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3139335115673021,
-      "adaptive_priority_score": 0.9496987090634927
+      "alpha_used": 0.5,
+      "cui_score": 0.5455815948080271,
+      "adaptive_priority_score": 1.0240166969547428
     },
     {
-      "test_id": 90,
+      "test_id": 76,
+      "predicted_class": 3,
+      "uncertainty_score": 0.05602849833667278,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5280142491683364,
+      "adaptive_priority_score": 1.023215245732855
+    },
+    {
+      "test_id": 195,
+      "predicted_class": 3,
+      "uncertainty_score": 0.05487370188347995,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.52743685094174,
+      "adaptive_priority_score": 1.0220963314815008
+    },
+    {
+      "test_id": 41,
+      "predicted_class": 7,
+      "uncertainty_score": 0.08904456649906933,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5445222832495347,
+      "adaptive_priority_score": 1.0220284467397496
+    },
+    {
+      "test_id": 57,
       "predicted_class": 1,
-      "uncertainty_score": 0.032665737671777606,
+      "uncertainty_score": 0.09418459376320243,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32286601637024437,
-      "adaptive_priority_score": 0.9493844158020407
+      "alpha_used": 0.5,
+      "cui_score": 0.5470922968816012,
+      "adaptive_priority_score": 1.019753808254105
     },
     {
-      "test_id": 24,
+      "test_id": 109,
       "predicted_class": 4,
-      "uncertainty_score": 0.01916582975536585,
+      "uncertainty_score": 0.06666135648265481,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31341608082875616,
-      "adaptive_priority_score": 0.9481333989378756
+      "alpha_used": 0.5,
+      "cui_score": 0.5333306782413274,
+      "adaptive_priority_score": 1.019621212680501
     },
     {
-      "test_id": 186,
-      "predicted_class": 6,
-      "uncertainty_score": 0.03160217253025621,
+      "test_id": 147,
+      "predicted_class": 9,
+      "uncertainty_score": 0.09490479459054768,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3221215207711794,
-      "adaptive_priority_score": 0.9479487857099748
+      "alpha_used": 0.5,
+      "cui_score": 0.5474523972952738,
+      "adaptive_priority_score": 1.0193581829534326
+    },
+    {
+      "test_id": 26,
+      "predicted_class": 1,
+      "uncertainty_score": 0.09281978569924831,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5464098928496242,
+      "adaptive_priority_score": 1.018481839859845
     },
     {
       "test_id": 178,
       "predicted_class": 4,
-      "uncertainty_score": 0.01882104715332389,
+      "uncertainty_score": 0.06368450971785933,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3131747330073268,
-      "adaptive_priority_score": 0.9474032834643715
+      "alpha_used": 0.5,
+      "cui_score": 0.5318422548589297,
+      "adaptive_priority_score": 1.016775645912906
     },
     {
-      "test_id": 70,
-      "predicted_class": 4,
-      "uncertainty_score": 0.018407423747703433,
+      "test_id": 146,
+      "predicted_class": 7,
+      "uncertainty_score": 0.08224929636344314,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3128851966233924,
-      "adaptive_priority_score": 0.9465273899394128
+      "alpha_used": 0.5,
+      "cui_score": 0.5411246481817216,
+      "adaptive_priority_score": 1.0156513345484488
     },
     {
-      "test_id": 61,
-      "predicted_class": 9,
-      "uncertainty_score": 0.02060696785338223,
+      "test_id": 185,
+      "predicted_class": 5,
+      "uncertainty_score": 0.07764236815273762,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3144248774973676,
-      "adaptive_priority_score": 0.9456004053939133
+      "alpha_used": 0.5,
+      "cui_score": 0.5388211840763688,
+      "adaptive_priority_score": 1.0152691268103893
     },
     {
-      "test_id": 28,
-      "predicted_class": 6,
-      "uncertainty_score": 0.029757675481960177,
+      "test_id": 126,
+      "predicted_class": 1,
+      "uncertainty_score": 0.08873266540467739,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32083037283737215,
-      "adaptive_priority_score": 0.9441491571937106
-    },
-    {
-      "test_id": 141,
-      "predicted_class": 6,
-      "uncertainty_score": 0.029222700046375394,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.32045589003246283,
-      "adaptive_priority_score": 0.94304711806471
-    },
-    {
-      "test_id": 100,
-      "predicted_class": 9,
-      "uncertainty_score": 0.018659655703231692,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31306175899226224,
-      "adaptive_priority_score": 0.9415009670120431
-    },
-    {
-      "test_id": 144,
-      "predicted_class": 3,
-      "uncertainty_score": 0.013094262685626745,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30916598387993877,
-      "adaptive_priority_score": 0.9405941561729093
+      "alpha_used": 0.5,
+      "cui_score": 0.5443663327023387,
+      "adaptive_priority_score": 1.014672741734229
     },
     {
       "test_id": 85,
       "predicted_class": 1,
-      "uncertainty_score": 0.02835434442386031,
+      "uncertainty_score": 0.0839961301535368,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3198480410967023,
-      "adaptive_priority_score": 0.9405100885371634
+      "alpha_used": 0.5,
+      "cui_score": 0.5419980650767684,
+      "adaptive_priority_score": 1.0102584044388478
     },
     {
-      "test_id": 42,
-      "predicted_class": 9,
-      "uncertainty_score": 0.01702731102705002,
+      "test_id": 186,
+      "predicted_class": 3,
+      "uncertainty_score": 0.04186756012495607,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31191911771893505,
-      "adaptive_priority_score": 0.9380645911760152
+      "alpha_used": 0.5,
+      "cui_score": 0.520933780062478,
+      "adaptive_priority_score": 1.0094943206868625
     },
     {
-      "test_id": 160,
-      "predicted_class": 7,
-      "uncertainty_score": 0.022770479321479797,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3159393355250359,
-      "adaptive_priority_score": 0.9378816181806128
-    },
-    {
-      "test_id": 131,
+      "test_id": 184,
       "predicted_class": 1,
-      "uncertainty_score": 0.026457883417606354,
+      "uncertainty_score": 0.08231028309091926,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3185205183923245,
-      "adaptive_priority_score": 0.9366065207930923
+      "alpha_used": 0.5,
+      "cui_score": 0.5411551415454596,
+      "adaptive_priority_score": 1.0086872353947602
     },
     {
-      "test_id": 113,
-      "predicted_class": 4,
-      "uncertainty_score": 0.01367611438035965,
+      "test_id": 122,
+      "predicted_class": 7,
+      "uncertainty_score": 0.07453081756830215,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3095732800662518,
-      "adaptive_priority_score": 0.9365083165912392
+      "alpha_used": 0.5,
+      "cui_score": 0.5372654087841511,
+      "adaptive_priority_score": 1.0084078248364903
     },
     {
-      "test_id": 67,
-      "predicted_class": 4,
-      "uncertainty_score": 0.013511768775060773,
+      "test_id": 152,
+      "predicted_class": 7,
+      "uncertainty_score": 0.07221500715240836,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3094582381425426,
-      "adaptive_priority_score": 0.93616029650925
+      "alpha_used": 0.5,
+      "cui_score": 0.5361075035762042,
+      "adaptive_priority_score": 1.0062345215621273
     },
     {
-      "test_id": 99,
-      "predicted_class": 4,
-      "uncertainty_score": 0.013394386507570744,
+      "test_id": 13,
+      "predicted_class": 1,
+      "uncertainty_score": 0.07797535881400108,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3093760705552996,
-      "adaptive_priority_score": 0.935911726513833
-    },
-    {
-      "test_id": 96,
-      "predicted_class": 9,
-      "uncertainty_score": 0.014958439860492945,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3104709079023451,
-      "adaptive_priority_score": 0.9337092494468151
-    },
-    {
-      "test_id": 146,
-      "predicted_class": 9,
-      "uncertainty_score": 0.013213376747444272,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30924936372321105,
-      "adaptive_priority_score": 0.9300355812555778
+      "alpha_used": 0.5,
+      "cui_score": 0.5389876794070005,
+      "adaptive_priority_score": 1.0046471898987102
     },
     {
       "test_id": 180,
+      "predicted_class": 7,
+      "uncertainty_score": 0.06932480866089463,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5346624043304473,
+      "adaptive_priority_score": 1.0035221761118882
+    },
+    {
+      "test_id": 45,
       "predicted_class": 5,
-      "uncertainty_score": 0.023497963324189186,
+      "uncertainty_score": 0.06495762150734663,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31644857432693246,
-      "adaptive_priority_score": 0.9294052602903515
+      "alpha_used": 0.5,
+      "cui_score": 0.5324788107536733,
+      "adaptive_priority_score": 1.0033185650738896
     },
     {
-      "test_id": 194,
-      "predicted_class": 9,
-      "uncertainty_score": 0.012001851224340498,
+      "test_id": 19,
+      "predicted_class": 7,
+      "uncertainty_score": 0.06873037596233189,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3084012958570384,
-      "adaptive_priority_score": 0.9274851045743517
+      "alpha_used": 0.5,
+      "cui_score": 0.534365187981166,
+      "adaptive_priority_score": 1.0029643227913796
     },
     {
-      "test_id": 50,
+      "test_id": 79,
       "predicted_class": 1,
-      "uncertainty_score": 0.021778418216854334,
+      "uncertainty_score": 0.07597404439002275,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31524489275179807,
-      "adaptive_priority_score": 0.9269745751021863
+      "alpha_used": 0.5,
+      "cui_score": 0.5379870221950114,
+      "adaptive_priority_score": 1.002782012837181
     },
     {
-      "test_id": 147,
-      "predicted_class": 6,
-      "uncertainty_score": 0.0211872651707381,
+      "test_id": 143,
+      "predicted_class": 7,
+      "uncertainty_score": 0.06713417475111783,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3148310856195167,
-      "adaptive_priority_score": 0.926494276452814
-    },
-    {
-      "test_id": 137,
-      "predicted_class": 9,
-      "uncertainty_score": 0.01151901576668024,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3080633110366762,
-      "adaptive_priority_score": 0.9264686500695579
-    },
-    {
-      "test_id": 169,
-      "predicted_class": 1,
-      "uncertainty_score": 0.021178317023441195,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31482482191640887,
-      "adaptive_priority_score": 0.9257393608509777
-    },
-    {
-      "test_id": 10,
-      "predicted_class": 4,
-      "uncertainty_score": 0.008328624069690704,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3058300368487835,
-      "adaptive_priority_score": 0.9251844116229792
-    },
-    {
-      "test_id": 148,
-      "predicted_class": 4,
-      "uncertainty_score": 0.008070563431829214,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3056493944022805,
-      "adaptive_priority_score": 0.9246379395455335
-    },
-    {
-      "test_id": 114,
-      "predicted_class": 4,
-      "uncertainty_score": 0.007748202886432409,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3054237420205027,
-      "adaptive_priority_score": 0.9239553052686079
-    },
-    {
-      "test_id": 89,
-      "predicted_class": 4,
-      "uncertainty_score": 0.007466860115528107,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3052268020808697,
-      "adaptive_priority_score": 0.9233595306872364
-    },
-    {
-      "test_id": 135,
-      "predicted_class": 3,
-      "uncertainty_score": 0.004463691962882876,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30312458437401807,
-      "adaptive_priority_score": 0.9222140452724111
-    },
-    {
-      "test_id": 11,
-      "predicted_class": 4,
-      "uncertainty_score": 0.006277902517467737,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30439453176222747,
-      "adaptive_priority_score": 0.9208417808514182
-    },
-    {
-      "test_id": 55,
-      "predicted_class": 4,
-      "uncertainty_score": 0.006150138331577182,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30430509683210405,
-      "adaptive_priority_score": 0.9205712259901059
-    },
-    {
-      "test_id": 138,
-      "predicted_class": 9,
-      "uncertainty_score": 0.008652503020130098,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3060567521140911,
-      "adaptive_priority_score": 0.9204341309636098
-    },
-    {
-      "test_id": 105,
-      "predicted_class": 1,
-      "uncertainty_score": 0.01791579951532185,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3125410596607253,
-      "adaptive_priority_score": 0.9190239799034315
-    },
-    {
-      "test_id": 116,
-      "predicted_class": 9,
-      "uncertainty_score": 0.007865543710067868,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30550588059704753,
-      "adaptive_priority_score": 0.918777441664778
-    },
-    {
-      "test_id": 164,
-      "predicted_class": 1,
-      "uncertainty_score": 0.017604519438464195,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.31232316360692497,
-      "adaptive_priority_score": 0.9183832586529621
-    },
-    {
-      "test_id": 37,
-      "predicted_class": 1,
-      "uncertainty_score": 0.01743006706237793,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3122010469436646,
-      "adaptive_priority_score": 0.9180241757791665
-    },
-    {
-      "test_id": 179,
-      "predicted_class": 9,
-      "uncertainty_score": 0.007357198046520352,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3051500386325643,
-      "adaptive_priority_score": 0.9177072836399114
+      "alpha_used": 0.5,
+      "cui_score": 0.5335670873755589,
+      "adaptive_priority_score": 1.00146634640477
     },
     {
       "test_id": 156,
-      "predicted_class": 4,
-      "uncertainty_score": 0.004547570657450706,
+      "predicted_class": 1,
+      "uncertainty_score": 0.07300269370898604,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30318329946021555,
-      "adaptive_priority_score": 0.9171776108561417
+      "alpha_used": 0.5,
+      "cui_score": 0.536501346854493,
+      "adaptive_priority_score": 1.0000127852407437
     },
     {
-      "test_id": 97,
-      "predicted_class": 1,
-      "uncertainty_score": 0.01653333893045783,
+      "test_id": 154,
+      "predicted_class": 0,
+      "uncertainty_score": 0.04096966085489839,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3115733372513205,
-      "adaptive_priority_score": 0.9161784014661588
+      "alpha_used": 0.5,
+      "cui_score": 0.5204848304274492,
+      "adaptive_priority_score": 0.99999807871811
+    },
+    {
+      "test_id": 149,
+      "predicted_class": 1,
+      "uncertainty_score": 0.07108243624679744,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5355412181233987,
+      "adaptive_priority_score": 0.9982231513242575
+    },
+    {
+      "test_id": 179,
+      "predicted_class": 1,
+      "uncertainty_score": 0.07060495694167912,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5353024784708396,
+      "adaptive_priority_score": 0.9977781520594787
+    },
+    {
+      "test_id": 68,
+      "predicted_class": 4,
+      "uncertainty_score": 0.04346930980682373,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5217346549034119,
+      "adaptive_priority_score": 0.9974519434813892
+    },
+    {
+      "test_id": 100,
+      "predicted_class": 7,
+      "uncertainty_score": 0.0624169937800616,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5312084968900308,
+      "adaptive_priority_score": 0.9970394447984039
     },
     {
       "test_id": 15,
-      "predicted_class": 9,
-      "uncertainty_score": 0.005933777196332812,
+      "predicted_class": 7,
+      "uncertainty_score": 0.06153857032768428,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.304153644037433,
-      "adaptive_priority_score": 0.9147107296121648
+      "alpha_used": 0.5,
+      "cui_score": 0.5307692851638421,
+      "adaptive_priority_score": 0.9962150765546882
     },
     {
-      "test_id": 4,
-      "predicted_class": 6,
-      "uncertainty_score": 0.015460661030374467,
+      "test_id": 125,
+      "predicted_class": 7,
+      "uncertainty_score": 0.06075210031121969,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3108224627212622,
-      "adaptive_priority_score": 0.914697581839948
+      "alpha_used": 0.5,
+      "cui_score": 0.5303760501556098,
+      "adaptive_priority_score": 0.9954770032434016
     },
     {
-      "test_id": 32,
-      "predicted_class": 6,
-      "uncertainty_score": 0.015365988772828132,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3107561921409797,
-      "adaptive_priority_score": 0.9145025588065392
-    },
-    {
-      "test_id": 5,
-      "predicted_class": 9,
-      "uncertainty_score": 0.00557699054479599,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30390389338135726,
-      "adaptive_priority_score": 0.9139596302605094
-    },
-    {
-      "test_id": 98,
-      "predicted_class": 9,
-      "uncertainty_score": 0.00525763479527086,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30368034435668967,
-      "adaptive_priority_score": 0.9132873296142195
-    },
-    {
-      "test_id": 34,
+      "test_id": 55,
       "predicted_class": 1,
-      "uncertainty_score": 0.014401695225387812,
+      "uncertainty_score": 0.06719274073839188,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3100811866577715,
-      "adaptive_priority_score": 0.9117907469973754
+      "alpha_used": 0.5,
+      "cui_score": 0.5335963703691959,
+      "adaptive_priority_score": 0.994598048366078
     },
     {
-      "test_id": 168,
-      "predicted_class": 9,
-      "uncertainty_score": 0.0028250112663954496,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30197750788647687,
-      "adaptive_priority_score": 0.9081662244734018
-    },
-    {
-      "test_id": 163,
-      "predicted_class": 6,
-      "uncertainty_score": 0.012249889317899942,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30857492252253,
-      "adaptive_priority_score": 0.9080834537397147
-    },
-    {
-      "test_id": 120,
+      "test_id": 132,
       "predicted_class": 1,
-      "uncertainty_score": 0.011952214641496539,
+      "uncertainty_score": 0.0670793242752552,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30836655024904763,
-      "adaptive_priority_score": 0.9067488751289453
+      "alpha_used": 0.5,
+      "cui_score": 0.5335396621376276,
+      "adaptive_priority_score": 0.9944923469416003
     },
     {
-      "test_id": 40,
-      "predicted_class": 6,
-      "uncertainty_score": 0.011114012449979782,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3077798087149859,
-      "adaptive_priority_score": 0.9057435691937887
-    },
-    {
-      "test_id": 117,
-      "predicted_class": 6,
-      "uncertainty_score": 0.009879512246698141,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30691565857268877,
-      "adaptive_priority_score": 0.9032005224699917
-    },
-    {
-      "test_id": 64,
-      "predicted_class": 6,
-      "uncertainty_score": 0.007928746927063912,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3055501228489448,
-      "adaptive_priority_score": 0.8991819833544812
-    },
-    {
-      "test_id": 49,
-      "predicted_class": 6,
-      "uncertainty_score": 0.007537728553870693,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30527640998770955,
-      "adaptive_priority_score": 0.8983764930108992
-    },
-    {
-      "test_id": 41,
-      "predicted_class": 6,
-      "uncertainty_score": 0.007488647126592696,
-      "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.30524205298861495,
-      "adaptive_priority_score": 0.8982753862127741
-    },
-    {
-      "test_id": 150,
+      "test_id": 88,
       "predicted_class": 1,
-      "uncertainty_score": 0.0075587318278849125,
+      "uncertainty_score": 0.0662561934441328,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3052911122795195,
-      "adaptive_priority_score": 0.8977055793591989
+      "alpha_used": 0.5,
+      "cui_score": 0.5331280967220664,
+      "adaptive_priority_score": 0.9937252087415992
+    },
+    {
+      "test_id": 61,
+      "predicted_class": 1,
+      "uncertainty_score": 0.06577021861448884,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5328851093072444,
+      "adaptive_priority_score": 0.9932722918516431
+    },
+    {
+      "test_id": 171,
+      "predicted_class": 1,
+      "uncertainty_score": 0.06485733203589916,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5324286660179496,
+      "adaptive_priority_score": 0.9924215034469013
+    },
+    {
+      "test_id": 43,
+      "predicted_class": 1,
+      "uncertainty_score": 0.063910904340446,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.531955452170223,
+      "adaptive_priority_score": 0.9915394555253927
+    },
+    {
+      "test_id": 10,
+      "predicted_class": 3,
+      "uncertainty_score": 0.02294669020920992,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.511473345104605,
+      "adaptive_priority_score": 0.9911613660451901
+    },
+    {
+      "test_id": 20,
+      "predicted_class": 3,
+      "uncertainty_score": 0.021950428374111652,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5109752141870558,
+      "adaptive_priority_score": 0.9901960603739701
     },
     {
       "test_id": 21,
       "predicted_class": 1,
-      "uncertainty_score": 0.007268503308296204,
+      "uncertainty_score": 0.06245028902776539,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3050879523158074,
-      "adaptive_priority_score": 0.8971081894399019
+      "alpha_used": 0.5,
+      "cui_score": 0.5312251445138827,
+      "adaptive_priority_score": 0.9901781970723034
+    },
+    {
+      "test_id": 175,
+      "predicted_class": 1,
+      "uncertainty_score": 0.0612622806802392,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5306311403401196,
+      "adaptive_priority_score": 0.9890710017749716
     },
     {
       "test_id": 118,
       "predicted_class": 1,
-      "uncertainty_score": 0.005426776595413685,
+      "uncertainty_score": 0.06093421136029065,
       "interpretability_score": 1.0,
-      "alpha_used": 0.7,
-      "cui_score": 0.3037987436167896,
-      "adaptive_priority_score": 0.8933172836600866
+      "alpha_used": 0.5,
+      "cui_score": 0.5304671056801453,
+      "adaptive_priority_score": 0.9887652490342588
+    },
+    {
+      "test_id": 134,
+      "predicted_class": 1,
+      "uncertainty_score": 0.059577037347480655,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5297885186737403,
+      "adaptive_priority_score": 0.9875003953926382
+    },
+    {
+      "test_id": 108,
+      "predicted_class": 1,
+      "uncertainty_score": 0.05940667074173689,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5297033353708684,
+      "adaptive_priority_score": 0.9873416178006333
+    },
+    {
+      "test_id": 66,
+      "predicted_class": 1,
+      "uncertainty_score": 0.059373416006565094,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5296867080032825,
+      "adaptive_priority_score": 0.9873106251847372
+    },
+    {
+      "test_id": 48,
+      "predicted_class": 7,
+      "uncertainty_score": 0.05113123427145183,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5255656171357259,
+      "adaptive_priority_score": 0.9864481727644759
+    },
+    {
+      "test_id": 98,
+      "predicted_class": 3,
+      "uncertainty_score": 0.017910048365592957,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5089550241827965,
+      "adaptive_priority_score": 0.986281224335187
+    },
+    {
+      "test_id": 12,
+      "predicted_class": 7,
+      "uncertainty_score": 0.05094551295042038,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5254727564752102,
+      "adaptive_priority_score": 0.98627388010548
+    },
+    {
+      "test_id": 169,
+      "predicted_class": 5,
+      "uncertainty_score": 0.04611401492729783,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5230570074636489,
+      "adaptive_priority_score": 0.9855656142212992
+    },
+    {
+      "test_id": 142,
+      "predicted_class": 7,
+      "uncertainty_score": 0.04976840387098491,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5248842019354925,
+      "adaptive_priority_score": 0.9851692063381189
+    },
+    {
+      "test_id": 52,
+      "predicted_class": 7,
+      "uncertainty_score": 0.048142023384571075,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5240710116922855,
+      "adaptive_priority_score": 0.9836429078068468
+    },
+    {
+      "test_id": 34,
+      "predicted_class": 1,
+      "uncertainty_score": 0.05521150375716388,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5276057518785819,
+      "adaptive_priority_score": 0.9834318227503605
+    },
+    {
+      "test_id": 182,
+      "predicted_class": 3,
+      "uncertainty_score": 0.014775651041418314,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5073878255207092,
+      "adaptive_priority_score": 0.9832442199992895
+    },
+    {
+      "test_id": 11,
+      "predicted_class": 1,
+      "uncertainty_score": 0.055008099880069494,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5275040499400347,
+      "adaptive_priority_score": 0.9832422552135271
+    },
+    {
+      "test_id": 139,
+      "predicted_class": 7,
+      "uncertainty_score": 0.047645009122788906,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5238225045613945,
+      "adaptive_priority_score": 0.9831764781219628
+    },
+    {
+      "test_id": 137,
+      "predicted_class": 7,
+      "uncertainty_score": 0.046921887900680304,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5234609439503402,
+      "adaptive_priority_score": 0.9824978553344565
+    },
+    {
+      "test_id": 130,
+      "predicted_class": 1,
+      "uncertainty_score": 0.052926116390153766,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5264630581950769,
+      "adaptive_priority_score": 0.9813018965165894
+    },
+    {
+      "test_id": 194,
+      "predicted_class": 1,
+      "uncertainty_score": 0.050858188420534134,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5254290942102671,
+      "adaptive_priority_score": 0.9793746372275858
+    },
+    {
+      "test_id": 75,
+      "predicted_class": 3,
+      "uncertainty_score": 0.010347551084123552,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5051737755420618,
+      "adaptive_priority_score": 0.9789537113690114
+    },
+    {
+      "test_id": 110,
+      "predicted_class": 7,
+      "uncertainty_score": 0.04306645691394806,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.521533228456974,
+      "adaptive_priority_score": 0.9788796745325916
+    },
+    {
+      "test_id": 47,
+      "predicted_class": 7,
+      "uncertainty_score": 0.04246994340792298,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5212349717039615,
+      "adaptive_priority_score": 0.9783198684504751
+    },
+    {
+      "test_id": 24,
+      "predicted_class": 5,
+      "uncertainty_score": 0.0377821009606123,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5188910504803061,
+      "adaptive_priority_score": 0.9777159460311773
+    },
+    {
+      "test_id": 138,
+      "predicted_class": 4,
+      "uncertainty_score": 0.02247280185110867,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5112364009255543,
+      "adaptive_priority_score": 0.977381388966827
+    },
+    {
+      "test_id": 58,
+      "predicted_class": 7,
+      "uncertainty_score": 0.04117591748945415,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5205879587447271,
+      "adaptive_priority_score": 0.9771054725109727
+    },
+    {
+      "test_id": 53,
+      "predicted_class": 4,
+      "uncertainty_score": 0.020605672150850296,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5103028360754251,
+      "adaptive_priority_score": 0.9755966003479847
+    },
+    {
+      "test_id": 50,
+      "predicted_class": 5,
+      "uncertainty_score": 0.035324275493621826,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5176621377468109,
+      "adaptive_priority_score": 0.9754003779081448
+    },
+    {
+      "test_id": 95,
+      "predicted_class": 7,
+      "uncertainty_score": 0.038824128452688456,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5194120642263442,
+      "adaptive_priority_score": 0.9748984046183959
+    },
+    {
+      "test_id": 65,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03828896814957261,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5191444840747863,
+      "adaptive_priority_score": 0.9743961762705621
+    },
+    {
+      "test_id": 27,
+      "predicted_class": 3,
+      "uncertainty_score": 0.0054311566054821014,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.502715578302741,
+      "adaptive_priority_score": 0.9741900806597018
+    },
+    {
+      "test_id": 59,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03684799140319228,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5184239957015961,
+      "adaptive_priority_score": 0.9730438723601487
+    },
+    {
+      "test_id": 40,
+      "predicted_class": 5,
+      "uncertainty_score": 0.03280445421114564,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5164022271055728,
+      "adaptive_priority_score": 0.9730264022472183
+    },
+    {
+      "test_id": 190,
+      "predicted_class": 3,
+      "uncertainty_score": 0.003949598874896765,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5019747994374484,
+      "adaptive_priority_score": 0.9727545583610554
+    },
+    {
+      "test_id": 96,
+      "predicted_class": 7,
+      "uncertainty_score": 0.036261074244976044,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.518130537122488,
+      "adaptive_priority_score": 0.9724930720990492
+    },
+    {
+      "test_id": 87,
+      "predicted_class": 1,
+      "uncertainty_score": 0.04332453687675297,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5216622684383765,
+      "adaptive_priority_score": 0.9723534546084738
+    },
+    {
+      "test_id": 199,
+      "predicted_class": 7,
+      "uncertainty_score": 0.035481537866871804,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5177407689334359,
+      "adaptive_priority_score": 0.971761505753466
+    },
+    {
+      "test_id": 183,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03542685508728027,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5177134275436401,
+      "adaptive_priority_score": 0.9717101879672077
+    },
+    {
+      "test_id": 105,
+      "predicted_class": 1,
+      "uncertainty_score": 0.04260952631011605,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.521304763155058,
+      "adaptive_priority_score": 0.9716870819027842
+    },
+    {
+      "test_id": 123,
+      "predicted_class": 9,
+      "uncertainty_score": 0.043472019489854574,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5217360097449273,
+      "adaptive_priority_score": 0.9714741838788817
+    },
+    {
+      "test_id": 39,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03497211856301874,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5174860592815094,
+      "adaptive_priority_score": 0.9712834343908495
+    },
+    {
+      "test_id": 72,
+      "predicted_class": 1,
+      "uncertainty_score": 0.041792464442551136,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5208962322212756,
+      "adaptive_priority_score": 0.9709255998313149
+    },
+    {
+      "test_id": 145,
+      "predicted_class": 4,
+      "uncertainty_score": 0.015230298042297363,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5076151490211487,
+      "adaptive_priority_score": 0.9704582821424322
+    },
+    {
+      "test_id": 5,
+      "predicted_class": 7,
+      "uncertainty_score": 0.032931251800619066,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5164656259003095,
+      "adaptive_priority_score": 0.9693681556673319
+    },
+    {
+      "test_id": 56,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03269469365477562,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5163473468273878,
+      "adaptive_priority_score": 0.9691461545098061
+    },
+    {
+      "test_id": 168,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03176156582776457,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5158807829138823,
+      "adaptive_priority_score": 0.9682704482136758
+    },
+    {
+      "test_id": 160,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03881020098924637,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5194051004946232,
+      "adaptive_priority_score": 0.968146201792758
+    },
+    {
+      "test_id": 28,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03873149398714304,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5193657469935715,
+      "adaptive_priority_score": 0.9680728487538023
+    },
+    {
+      "test_id": 192,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03857340943068266,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5192867047153413,
+      "adaptive_priority_score": 0.9679255177372668
+    },
+    {
+      "test_id": 36,
+      "predicted_class": 5,
+      "uncertainty_score": 0.026697205030359328,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5133486025151797,
+      "adaptive_priority_score": 0.9672726366880383
+    },
+    {
+      "test_id": 166,
+      "predicted_class": 5,
+      "uncertainty_score": 0.026643359567970037,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.513321679783985,
+      "adaptive_priority_score": 0.9672219077660895
+    },
+    {
+      "test_id": 82,
+      "predicted_class": 7,
+      "uncertainty_score": 0.030405186815187335,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5152025934075937,
+      "adaptive_priority_score": 0.9669975361786146
+    },
+    {
+      "test_id": 78,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03728460380807519,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5186423019040376,
+      "adaptive_priority_score": 0.9667243817961791
+    },
+    {
+      "test_id": 62,
+      "predicted_class": 7,
+      "uncertainty_score": 0.03007181454449892,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5150359072722495,
+      "adaptive_priority_score": 0.9666846785100868
+    },
+    {
+      "test_id": 8,
+      "predicted_class": 7,
+      "uncertainty_score": 0.029553952626883984,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.514776976313442,
+      "adaptive_priority_score": 0.9661986840636086
+    },
+    {
+      "test_id": 155,
+      "predicted_class": 7,
+      "uncertainty_score": 0.029155547148548067,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.514577773574274,
+      "adaptive_priority_score": 0.9658247951111067
+    },
+    {
+      "test_id": 90,
+      "predicted_class": 7,
+      "uncertainty_score": 0.028660532785579562,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5143302663927898,
+      "adaptive_priority_score": 0.9653602422580266
+    },
+    {
+      "test_id": 17,
+      "predicted_class": 7,
+      "uncertainty_score": 0.028517588041722775,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5142587940208614,
+      "adaptive_priority_score": 0.9652260938503051
+    },
+    {
+      "test_id": 181,
+      "predicted_class": 4,
+      "uncertainty_score": 0.009145958814769983,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.504572979407385,
+      "adaptive_priority_score": 0.9646422644308804
+    },
+    {
+      "test_id": 116,
+      "predicted_class": 7,
+      "uncertainty_score": 0.027319874614477158,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5136599373072386,
+      "adaptive_priority_score": 0.9641020836570195
+    },
+    {
+      "test_id": 101,
+      "predicted_class": 1,
+      "uncertainty_score": 0.0342460572719574,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5171230286359787,
+      "adaptive_priority_score": 0.9638925292738305
+    },
+    {
+      "test_id": 69,
+      "predicted_class": 5,
+      "uncertainty_score": 0.022148001240566373,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5110740006202832,
+      "adaptive_priority_score": 0.9629867378631222
+    },
+    {
+      "test_id": 94,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03270763671025634,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5163538183551282,
+      "adaptive_priority_score": 0.962458758194039
+    },
+    {
+      "test_id": 103,
+      "predicted_class": 7,
+      "uncertainty_score": 0.02540348470211029,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5127017423510551,
+      "adaptive_priority_score": 0.9623036218991319
+    },
+    {
+      "test_id": 77,
+      "predicted_class": 7,
+      "uncertainty_score": 0.025322967674583197,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5126614838372916,
+      "adaptive_priority_score": 0.9622280596171913
+    },
+    {
+      "test_id": 73,
+      "predicted_class": 7,
+      "uncertainty_score": 0.025198879884555936,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.512599439942278,
+      "adaptive_priority_score": 0.9621116077701299
+    },
+    {
+      "test_id": 89,
+      "predicted_class": 7,
+      "uncertainty_score": 0.025177326751872897,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5125886633759364,
+      "adaptive_priority_score": 0.9620913809443452
+    },
+    {
+      "test_id": 187,
+      "predicted_class": 7,
+      "uncertainty_score": 0.025158182717859745,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5125790913589299,
+      "adaptive_priority_score": 0.9620734149694451
+    },
+    {
+      "test_id": 153,
+      "predicted_class": 1,
+      "uncertainty_score": 0.031402910593897104,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5157014552969486,
+      "adaptive_priority_score": 0.9612427847344694
+    },
+    {
+      "test_id": 64,
+      "predicted_class": 1,
+      "uncertainty_score": 0.031185637461021543,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5155928187305108,
+      "adaptive_priority_score": 0.9610402913837642
+    },
+    {
+      "test_id": 93,
+      "predicted_class": 4,
+      "uncertainty_score": 0.0053193592466413975,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5026596796233207,
+      "adaptive_priority_score": 0.960984419259697
+    },
+    {
+      "test_id": 144,
+      "predicted_class": 7,
+      "uncertainty_score": 0.023799114860594273,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5118995574302971,
+      "adaptive_priority_score": 0.9607979795521048
+    },
+    {
+      "test_id": 31,
+      "predicted_class": 9,
+      "uncertainty_score": 0.03150139516219497,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5157506975810975,
+      "adaptive_priority_score": 0.9603295127405802
+    },
+    {
+      "test_id": 80,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03033519070595503,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5151675953529775,
+      "adaptive_priority_score": 0.960247695397548
+    },
+    {
+      "test_id": 151,
+      "predicted_class": 7,
+      "uncertainty_score": 0.02299579163081944,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5114978958154097,
+      "adaptive_priority_score": 0.9600440901172619
+    },
+    {
+      "test_id": 9,
+      "predicted_class": 7,
+      "uncertainty_score": 0.02289085602387786,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5114454280119389,
+      "adaptive_priority_score": 0.9599456118927068
+    },
+    {
+      "test_id": 84,
+      "predicted_class": 1,
+      "uncertainty_score": 0.03000069409608841,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5150003470480442,
+      "adaptive_priority_score": 0.959935952576726
+    },
+    {
+      "test_id": 150,
+      "predicted_class": 7,
+      "uncertainty_score": 0.02241364191286266,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5112068209564313,
+      "adaptive_priority_score": 0.9594977639242706
+    },
+    {
+      "test_id": 54,
+      "predicted_class": 7,
+      "uncertainty_score": 0.02219894714653492,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5110994735732675,
+      "adaptive_priority_score": 0.9592962807478213
+    },
+    {
+      "test_id": 129,
+      "predicted_class": 5,
+      "uncertainty_score": 0.018098868429660797,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5090494342148304,
+      "adaptive_priority_score": 0.9591719662331665
+    },
+    {
+      "test_id": 157,
+      "predicted_class": 1,
+      "uncertainty_score": 0.028946286533027887,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5144731432665139,
+      "adaptive_priority_score": 0.9589532700074305
+    },
+    {
+      "test_id": 86,
+      "predicted_class": 7,
+      "uncertainty_score": 0.021726506995037198,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5108632534975186,
+      "adaptive_priority_score": 0.958852912965578
+    },
+    {
+      "test_id": 18,
+      "predicted_class": 1,
+      "uncertainty_score": 0.02724446076899767,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5136222303844988,
+      "adaptive_priority_score": 0.9573672091967165
+    },
+    {
+      "test_id": 131,
+      "predicted_class": 1,
+      "uncertainty_score": 0.02709862287156284,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5135493114357814,
+      "adaptive_priority_score": 0.9572312917727785
+    },
+    {
+      "test_id": 25,
+      "predicted_class": 1,
+      "uncertainty_score": 0.026880198740400374,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5134400993702002,
+      "adaptive_priority_score": 0.9570277257192651
+    },
+    {
+      "test_id": 7,
+      "predicted_class": 7,
+      "uncertainty_score": 0.019575394690036774,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5097876973450184,
+      "adaptive_priority_score": 0.9568341728373297
+    },
+    {
+      "test_id": 158,
+      "predicted_class": 7,
+      "uncertainty_score": 0.01866158191114664,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5093307909555733,
+      "adaptive_priority_score": 0.9559765930065774
+    },
+    {
+      "test_id": 164,
+      "predicted_class": 5,
+      "uncertainty_score": 0.01391374843660742,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5069568742183037,
+      "adaptive_priority_score": 0.9552290782709684
+    },
+    {
+      "test_id": 37,
+      "predicted_class": 1,
+      "uncertainty_score": 0.024666125420480967,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5123330627102405,
+      "adaptive_priority_score": 0.9549642624676246
+    },
+    {
+      "test_id": 163,
+      "predicted_class": 7,
+      "uncertainty_score": 0.017047251807525754,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5085236259037629,
+      "adaptive_priority_score": 0.9544616033182924
+    },
+    {
+      "test_id": 83,
+      "predicted_class": 7,
+      "uncertainty_score": 0.016954986844211817,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5084774934221059,
+      "adaptive_priority_score": 0.954375016028805
+    },
+    {
+      "test_id": 49,
+      "predicted_class": 1,
+      "uncertainty_score": 0.023898329585790634,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5119491647928953,
+      "adaptive_priority_score": 0.9542486951576387
+    },
+    {
+      "test_id": 198,
+      "predicted_class": 1,
+      "uncertainty_score": 0.023599603213369846,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5117998016066849,
+      "adaptive_priority_score": 0.953970289340523
+    },
+    {
+      "test_id": 74,
+      "predicted_class": 1,
+      "uncertainty_score": 0.022178348153829575,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5110891740769148,
+      "adaptive_priority_score": 0.9526457136996963
+    },
+    {
+      "test_id": 70,
+      "predicted_class": 7,
+      "uncertainty_score": 0.014788755681365728,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5073943778406829,
+      "adaptive_priority_score": 0.9523420874060949
+    },
+    {
+      "test_id": 140,
+      "predicted_class": 7,
+      "uncertainty_score": 0.014555290341377258,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5072776451706886,
+      "adaptive_priority_score": 0.9521229887336108
+    },
+    {
+      "test_id": 30,
+      "predicted_class": 7,
+      "uncertainty_score": 0.014527006424032152,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5072635032120161,
+      "adaptive_priority_score": 0.9520964453128903
+    },
+    {
+      "test_id": 124,
+      "predicted_class": 7,
+      "uncertainty_score": 0.014521659817546606,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5072608299087733,
+      "adaptive_priority_score": 0.9520914277184871
+    },
+    {
+      "test_id": 114,
+      "predicted_class": 7,
+      "uncertainty_score": 0.014386878814548254,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5071934394072741,
+      "adaptive_priority_score": 0.9519649406826193
+    },
+    {
+      "test_id": 32,
+      "predicted_class": 1,
+      "uncertainty_score": 0.02109468507114798,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.510547342535574,
+      "adaptive_priority_score": 0.9516357656875165
+    },
+    {
+      "test_id": 162,
+      "predicted_class": 1,
+      "uncertainty_score": 0.02054629847407341,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5102731492370367,
+      "adaptive_priority_score": 0.9511246825266405
+    },
+    {
+      "test_id": 197,
+      "predicted_class": 1,
+      "uncertainty_score": 0.019575225189328194,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5097876125946641,
+      "adaptive_priority_score": 0.950219665506791
+    },
+    {
+      "test_id": 22,
+      "predicted_class": 1,
+      "uncertainty_score": 0.018799460027366877,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5093997300136834,
+      "adaptive_priority_score": 0.9494966709748537
+    },
+    {
+      "test_id": 29,
+      "predicted_class": 7,
+      "uncertainty_score": 0.01122649316675961,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5056132465833798,
+      "adaptive_priority_score": 0.9489990344800003
+    },
+    {
+      "test_id": 4,
+      "predicted_class": 1,
+      "uncertainty_score": 0.0176437824848108,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5088218912424054,
+      "adaptive_priority_score": 0.9484196072126213
+    },
+    {
+      "test_id": 51,
+      "predicted_class": 5,
+      "uncertainty_score": 0.005646003759466112,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5028230018797331,
+      "adaptive_priority_score": 0.9474398652935302
+    },
+    {
+      "test_id": 165,
+      "predicted_class": 1,
+      "uncertainty_score": 0.016212814953178167,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5081064074765891,
+      "adaptive_priority_score": 0.9470859797806616
+    },
+    {
+      "test_id": 172,
+      "predicted_class": 7,
+      "uncertainty_score": 0.008318252861499786,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5041591264307499,
+      "adaptive_priority_score": 0.9462697574482204
+    },
+    {
+      "test_id": 120,
+      "predicted_class": 7,
+      "uncertainty_score": 0.007843530154787004,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5039217650773935,
+      "adaptive_priority_score": 0.9458242475714911
+    },
+    {
+      "test_id": 113,
+      "predicted_class": 7,
+      "uncertainty_score": 0.007646584534086287,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5038232922670431,
+      "adaptive_priority_score": 0.9456394213182698
+    },
+    {
+      "test_id": 2,
+      "predicted_class": 7,
+      "uncertainty_score": 0.007427673786878586,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5037138368934393,
+      "adaptive_priority_score": 0.9454339815981466
+    },
+    {
+      "test_id": 107,
+      "predicted_class": 7,
+      "uncertainty_score": 0.006131760776042938,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5030658803880215,
+      "adaptive_priority_score": 0.94421781469156
+    },
+    {
+      "test_id": 167,
+      "predicted_class": 1,
+      "uncertainty_score": 0.012093473225831985,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.506046736612916,
+      "adaptive_priority_score": 0.9432468520522095
+    },
+    {
+      "test_id": 35,
+      "predicted_class": 7,
+      "uncertainty_score": 0.004079303238540888,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5020396516192704,
+      "adaptive_priority_score": 0.9422916584500428
+    },
+    {
+      "test_id": 148,
+      "predicted_class": 7,
+      "uncertainty_score": 0.003505914704874158,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5017529573524371,
+      "adaptive_priority_score": 0.9417535543076884
+    },
+    {
+      "test_id": 67,
+      "predicted_class": 9,
+      "uncertainty_score": 0.01137919444590807,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.505689597222954,
+      "adaptive_priority_score": 0.9415957104405829
+    },
+    {
+      "test_id": 16,
+      "predicted_class": 7,
+      "uncertainty_score": 0.003178709652274847,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5015893548261374,
+      "adaptive_priority_score": 0.9414464843475043
+    },
+    {
+      "test_id": 97,
+      "predicted_class": 1,
+      "uncertainty_score": 0.008985157357528806,
+      "interpretability_score": 1.0,
+      "alpha_used": 0.5,
+      "cui_score": 0.5044925786787644,
+      "adaptive_priority_score": 0.9403499761849874
     }
   ]
 }

@@ -46,6 +46,9 @@ setup(
             "run-cifar10=scripts.run_cifar10_experiment:main",
             "run-isic2019=scripts.run_isic2019_experiment:main",
             "run-circuit-breaker=scripts.run_circuit_breaker_demo:main",
+            "run-comparison=scripts.run_comparison:main",
+            "run-ablation=scripts.run_ablation:main",
+            "generate-report=scripts.generate_report:main",
         ],
     },
 )

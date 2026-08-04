@@ -1,36 +1,36 @@
 {
   "U-only": {
-    "apfd": 0.4948626373626374,
+    "apfd": 0.4931043956043956,
     "rauc": 0.0,
     "mode": "static",
     "alpha": 1.0
   },
   "I-only": {
-    "apfd": 0.4972802197802198,
+    "apfd": 0.48541208791208795,
     "rauc": 0.0,
     "mode": "static",
     "alpha": 0.0
   },
   "Global-\u03b1=0.5": {
-    "apfd": 0.4954945054945055,
+    "apfd": 0.49348901098901105,
     "rauc": 0.0,
     "mode": "static",
     "alpha": 0.5
   },
   "Class-adapt": {
-    "apfd": 0.4957417582417582,
+    "apfd": 0.49711538461538457,
     "rauc": 0.0,
     "mode": "class",
     "alpha": 0.5
   },
   "Arm-adapt": {
-    "apfd": 0.4999175824175824,
+    "apfd": 0.4907692307692308,
     "rauc": 0.0,
     "mode": "arm",
     "alpha": 0.5
   },
   "Full CUI-MTP": {
-    "apfd": 0.4998626373626374,
+    "apfd": 0.4929120879120879,
     "rauc": 0.0,
     "mode": "full",
     "alpha": 0.5
